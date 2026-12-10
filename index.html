@@ -634,21 +634,31 @@ body{padding-top:var(--header-h)}
     "addressCountry": "MY"
   },
   "parentOrganization": {
-    "@type": "NGO",
+    "@type": "Organization",
     "name": "Amitabha Foundation",
     "url": "https://amitabhafoundation.my/",
     "legalName": "Amitabha Foundation",
     "parentOrganization": {
       "@type": "Organization",
+      "@id": "https://ashokagroup.my/#amitabha-group",
       "name": "Amitabha Group"
-    }
+    },
+    "@id": "https://amitabhafoundation.my/#organization",
+    "sameAs": [
+      "https://en.amitabhamalaysia.org/"
+    ],
+    "subOrganization": [
+      {
+        "@id": "https://childrenhome.amitabhafoundation.my/#organization"
+      },
+      {
+        "@id": "https://eldercare.amitabhafoundation.my/#organization"
+      }
+    ]
   },
-  "sameAs": [
-    "https://www.instagram.com/amitabhamalaysia/",
-    "https://www.youtube.com/channel/UCfMzaH1XM3kerjHOsnTLPEQ",
-    "https://www.tiktok.com/@amitabhafoundation"
-  ],
-  "description": "Amitabha Foundation Children Home is a Buddhist children’s welfare programme run by Amitabha Foundation, part of the Amitabha Group. The home opened in 2010 in Taman Abad, Johor Bahru, where children receive residential care and support with their education."
+  "description": "Amitabha Foundation Children Home is a Buddhist children’s welfare programme run by Amitabha Foundation, part of the Amitabha Group. The home opened in 2010 in Taman Abad, Johor Bahru, where children receive residential care and support with their education.",
+  "@id": "https://childrenhome.amitabhafoundation.my/#organization",
+  "url": "https://childrenhome.amitabhafoundation.my/"
 }
 </script>
 <link rel="stylesheet" href="assets/css/sections.css">
@@ -1395,3 +1405,4 @@ document.querySelectorAll('.aos,.aos-l,.aos-r').forEach(el => aosObs.observe(el)
 <script src="assets/js/sections.js"></script>
 </body>
 </html>
+
