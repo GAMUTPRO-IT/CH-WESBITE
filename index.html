@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="assets/img/hero-friends.jpg" fetchpriority="high">
 <!-- Body font matches Elder Home (Plus Jakarta Sans); display font is Children Home's own (Fraunces) -->
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
 <style>
@@ -668,6 +668,31 @@ body{padding-top:var(--header-h)}
 }
 </script>
 <link rel="stylesheet" href="assets/css/sections.css">
+<style>
+/* Homepage typography. Keep display headings fluid and icon fonts intact. */
+:root{
+  --sans:proximanova,"Proxima Nova",Figtree,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --display:var(--sans);
+}
+body{font-size:13px}
+.hero-name-main{font-size:clamp(2.25rem,6vw,4.5rem)}
+.hero-name-alt{font-size:clamp(1rem,2.5vw,1.75rem)}
+h2.section-h,.cta-band h2,.pg-rbody h2{font-size:clamp(1.375rem,3vw,2rem);font-weight:700}
+#hdr .nav a,#hdr.scrolled .nav a,.mob-menu a,.btn,.hdr-r .btn,#hdr.scrolled .hdr-r .btn,
+.lang-btn,.lang-opt,.pg-more,.ex-go,.cta-more,.foot-col h4{font-size:14px}
+.eyebrow,.hero-eyebrow{font-size:13px}
+.pg-title,.ex-body h3,.ms strong,.v-row strong,.soc-txt b,.cl-row dt,.about-card .n,.pg-help b{
+  font-size:14px;font-weight:700;line-height:20px;color:#0a0f18;
+}
+.pg-sum,.ex-body p,.ms p,.v-row p,.soc-txt small,.about-card .l,.cl-row dd{
+  font-size:13px;font-weight:400;line-height:17px;color:#0a0f18;
+}
+.pg-body,.ex-body,.soc-txt{gap:2px}
+.pg-tag{margin-bottom:6px}
+.ms strong,.v-row strong{margin-bottom:2px}
+.section-p,.about-p2,.pg-text p,.pg-help>p,.cta-band p,.foot-brand p,
+.foot-col a,.foot-col .fci,.foot-bot p,.stat-l,.lb figcaption{font-size:13px}
+</style>
 </head>
 <body>
 
