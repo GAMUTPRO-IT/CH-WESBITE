@@ -432,6 +432,50 @@ body{padding-top:var(--header-h)}
 </style>
 <link rel="stylesheet" href="assets/css/sections.css?v=f48a2fe">
 <link rel="stylesheet" href="inner-pages.css?v=1">
+<style>
+.gi-contact{background:linear-gradient(125deg,#faf5fb,#f2edfb)}
+.gi-contact-grid{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:1.7rem clamp(2rem,5vw,5rem);grid-template-rows:auto 1fr}
+.gi-contact-intro{padding-top:8px}
+.gi-contact-intro .section-p{margin-bottom:0}
+.gi-contact-ways>div,.cf-links a{display:flex;align-items:center;gap:14px;line-height:1.5}
+#contact .gi-contact-ways span{display:inline;font-size:16px}
+.cf-policy{text-decoration:underline;color:var(--leaf-700);text-underline-offset:3px}
+.cf-links{grid-column:1;border-top:1px solid #ded8e8;padding-top:22px;min-width:0}
+.cf-links h3{font:700 15px var(--sans);letter-spacing:.09em;text-transform:uppercase;margin-bottom:14px}
+.cf-links a{border-radius:15px;box-shadow:var(--shadow-sm);padding:14px;background:white;margin-bottom:12px;overflow-wrap:anywhere;font-size:17px;font-weight:600}
+.cf-links i{display:grid;place-items:center;flex:none;width:44px;height:44px;background:var(--leaf-50);color:var(--leaf-700);border-radius:12px;font-size:21px}
+.cf-links small{display:block;color:var(--ink-500);font-weight:500;font-size:15px}
+.cf-links a:hover{box-shadow:var(--shadow)}
+#contactForm{grid-area:1/2/3/3;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px;padding:clamp(18px,3vw,38px);box-shadow:0 14px 45px #4022580d;border-color:#eee8f5;border-radius:26px}
+#contactForm fieldset{border:0;padding:0;min-width:0;margin:0}
+.cf-wide{grid-column:1/-1}
+#contactForm legend,#contactForm .gi-field label{font-size:17px;font-weight:650;color:#222136}
+#contactForm legend{margin-bottom:9px}
+#contactForm input[required]:not([type=radio]):not([type=checkbox]){min-width:0}
+.cf-required{color:var(--leaf-700)}
+.cf-options{display:flex;gap:9px;flex-wrap:wrap}
+.cf-options label{position:relative;cursor:pointer}
+.cf-options input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.cf-choice{display:grid;place-items:center;padding:10px 16px;min-height:44px;border:1px solid #e2dfe7;border-radius:30px;color:#252239;font-size:16px;font-weight:600;text-align:center}
+.cf-options input:checked+.cf-choice{background:var(--leaf-700);color:white;border-color:transparent}
+.cf-options input:focus-visible+.cf-choice{outline:3px solid #ae93e1;outline-offset:2px}
+.cf-options input:hover+.cf-choice{border-color:var(--leaf-500)}
+.cf-reply{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:0;background:#f2eef8;padding:4px;border-radius:12px}
+.cf-reply .cf-choice{border:0;padding:6px 3px;min-height:40px;border-radius:9px;font-size:15px}
+.cf-reply input:checked+.cf-choice{color:var(--leaf-700);background:white;box-shadow:0 2px 5px #3c266322}
+.cf-line{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+#contactForm small,#cfCount{color:var(--ink-500);font-weight:400;font-size:15px}
+#contactForm .gi-field input,#contactForm textarea{border-color:#dedbe4;border-radius:12px;font-size:16px}
+#contactForm .gi-field input:focus,#contactForm textarea:focus{border-color:var(--leaf-600)}
+.cf-consent{display:flex;align-items:flex-start;gap:12px;font-size:16px;line-height:1.5}
+.cf-consent input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--leaf-700)}
+#contactForm .gi-form-note{color:var(--ink-500);min-width:0;flex:1 1 180px;font-size:15px}
+#contactForm .btn{justify-content:center}
+@media(max-width:1060px){#contactForm{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.gi-contact-grid{display:flex;flex-direction:column;gap:24px}.gi-contact-grid>*{width:100%}#contactForm{grid-template-columns:repeat(2,minmax(0,1fr))}.gi-contact-ways{display:none}.cf-links{border:0;padding:0}}
+@media(max-width:610px){#contactForm{grid-template-columns:minmax(0,1fr);gap:20px}.cf-options:not(.cf-reply) .cf-choice{padding:9px 12px;font-size:15px}#contactForm .btn{width:100%}#contactForm .gi-form-note{text-align:center;flex-basis:100%}.cf-links a{font-size:16px;padding:12px;gap:10px}.gi-contact-intro .section-p{font-size:17px}}
+@media(max-width:360px){#contactForm{padding:15px}.cf-reply .cf-choice{font-size:15px;padding:5px 1px}.cf-links i{width:36px;height:36px}}
+</style>
 </head>
 <body>
 
@@ -718,12 +762,12 @@ body{padding-top:var(--header-h)}
 <section class="sec gi-contact snap-fill" id="contact">
   <div class="wrap gi-contact-grid">
     <div class="gi-contact-intro">
-      <div class="eyebrow aos" data-i18n="gi.c.eyebrow">Contact us</div>
-      <h2 class="section-h aos d1" data-i18n-html="gi.c.h2">Send us a <em>message</em></h2>
-      <p class="section-p aos d2" data-i18n="gi.c.p">Want to sponsor a child, partner with us, volunteer, seek help or ask a question? Leave us a message and our team will get back to you.</p>
-      <div class="gi-contact-ways aos d2">
-        <span><i class="fa fa-envelope-open-text" aria-hidden="true"></i> <span data-i18n="gi.c.w1">We reply by email or phone</span></span>
-        <span><i class="fa fa-lock" aria-hidden="true"></i> <span data-i18n="gi.c.w2">Your details are only used to reply to you</span></span>
+      <div class="eyebrow" data-i18n="gi.c.eyebrow">Contact us</div>
+      <h2 class="section-h" data-i18n-html="gi.c.h2">Send us a <em>message</em></h2>
+      <p class="section-p"><span data-i18n="cf.intro">Pick a topic and leave us a message. The right person on our team will get back to you.</span></p>
+      <div class="gi-contact-ways">
+        <div><i class="fa fa-clock" aria-hidden="true"></i><span data-i18n="cf.reply">We’ll reply by email, phone or WhatsApp.</span></div>
+        <div><i class="fa fa-lock" aria-hidden="true"></i><div><span data-i18n="cf.data">We use your details to reply to your enquiry.</span> <a class="cf-policy" href="https://amitabhafoundation.my/privacy-policy/" target="_blank" rel="noopener"><span data-i18n="cf.policy">Privacy policy</span></a></div></div>
       </div>
     </div>
     <form class="gi-form aos d1" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
@@ -731,28 +775,49 @@ body{padding-top:var(--header-h)}
       <input type="hidden" name="subject" value="New message from the Children Home website">
       <input type="hidden" name="from_name" value="Children Home website">
       <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div class="gi-field"><label for="cfName" data-i18n="gi.c.name">Your name</label><input id="cfName" type="text" name="name" required maxlength="100" autocomplete="name"></div>
-      <div class="gi-field"><label for="cfEmail" data-i18n="gi.c.email">Email</label><input id="cfEmail" type="email" name="email" required maxlength="150" autocomplete="email"></div>
-      <div class="gi-field"><label for="cfPhone" data-i18n="gi.c.phone">Phone number</label><input id="cfPhone" type="tel" name="phone" required maxlength="20" pattern="[0-9 +\(\)\-]{7,20}" autocomplete="tel"></div>
-      <div class="gi-field"><label for="cfType" data-i18n="gi.c.type">Enquiry type</label>
-        <select id="cfType" name="enquiry_type" required>
-          <option value="" disabled selected data-i18n="gi.c.choose">Choose one</option>
-          <option value="Sponsor a child" data-i18n="gi.c.t1">Sponsor a child</option>
-          <option value="Partner with us" data-i18n="gi.c.t2">Partner with us</option>
-          <option value="Volunteer" data-i18n="gi.c.t3">Volunteer</option>
-          <option value="Seek help" data-i18n="gi.c.t4">Seek help</option>
-          <option value="Ask a question" data-i18n="gi.c.t5">Ask a question</option>
-          <option value="Others (see message)" data-i18n="gi.c.t6">Others (please mention in your message)</option>
-        </select>
+      <fieldset class="cf-wide">
+        <legend><span data-i18n="cf.topic">What can we help with?</span><span class="cf-required" aria-hidden="true"> *</span></legend>
+        <div class="cf-options">
+          <label><input type="radio" name="enquiry_type" value="Sponsor a child" required checked><span class="cf-choice"><span data-i18n="cf.enquiry_type0">Sponsor a child</span></span></label>
+          <label><input type="radio" name="enquiry_type" value="Volunteer"><span class="cf-choice"><span data-i18n="cf.enquiry_type1">Volunteer</span></span></label>
+          <label><input type="radio" name="enquiry_type" value="Partner with us"><span class="cf-choice"><span data-i18n="cf.enquiry_type2">Partner with us</span></span></label>
+          <label><input type="radio" name="enquiry_type" value="Seek help"><span class="cf-choice"><span data-i18n="cf.enquiry_type3">Seek help</span></span></label>
+          <label><input type="radio" name="enquiry_type" value="General question"><span class="cf-choice"><span data-i18n="cf.enquiry_type4">General question</span></span></label>
+        </div>
+      </fieldset>
+      <div class="gi-field"><label for="cfName"><span data-i18n="gi.c.name">Your name</span><span class="cf-required" aria-hidden="true"> *</span></label><input id="cfName" name="name" required maxlength="100" autocomplete="name" placeholder="e.g. Aisha Rahman"></div>
+      <div class="gi-field"><label for="cfEmail"><span data-i18n="gi.c.email">Email</span><span class="cf-required" aria-hidden="true"> *</span></label><input id="cfEmail" type="email" name="email" required maxlength="150" autocomplete="email" placeholder="you@example.com"></div>
+      <div class="gi-field"><label for="cfPhone"><span data-i18n="gi.c.phone">Phone number</span> <small id="cfOptional"><span data-i18n="cf.optional">(optional)</span></small><span id="cfNeeded" hidden><span class="cf-required" aria-hidden="true"> *</span></span></label><input id="cfPhone" type="tel" name="phone" maxlength="20" pattern="(?=(?:[^0-9]*[0-9]){7})[0-9 +\(\)\-]{7,20}" autocomplete="tel" placeholder="+60   12-345 6789"></div>
+      <fieldset>
+        <legend><span data-i18n="cf.preference">Best way to reply</span></legend>
+        <div class="cf-options cf-reply">
+          <label><input type="radio" name="reply_method" value="Email" required checked><span class="cf-choice"><span data-i18n="cf.reply_method0">Email</span></span></label>
+          <label><input type="radio" name="reply_method" value="Phone"><span class="cf-choice"><span data-i18n="cf.reply_method1">Phone</span></span></label>
+          <label><input type="radio" name="reply_method" value="WhatsApp"><span class="cf-choice"><span data-i18n="cf.reply_method2">WhatsApp</span></span></label>
+        </div>
+      </fieldset>
+      <div class="gi-field full">
+        <div class="cf-line"><label for="cfMsg"><span data-i18n="gi.c.msg">Message</span><span class="cf-required" aria-hidden="true"> *</span></label><span id="cfCount">0 / 1000</span></div>
+        <textarea id="cfMsg" name="message" rows="5" required maxlength="1000" aria-describedby="cfCount" placeholder="Tell us how we can help."></textarea>
       </div>
-      <div class="gi-field full"><label for="cfMsg" data-i18n="gi.c.msg">Message</label><textarea id="cfMsg" name="message" rows="5" required maxlength="3000"></textarea></div>
+      <div class="cf-consent">
+        <input id="cfConsent" name="consent" type="checkbox" value="Yes" required>
+        <div><label for="cfConsent"><span data-i18n="cf.consent">I agree that Amitabha Foundation may use my details to reply to my enquiry.</span></label> <a class="cf-policy" href="https://amitabhafoundation.my/privacy-policy/" target="_blank" rel="noopener"><span data-i18n="cf.policy">Privacy policy</span></a></div>
+      </div>
       <div class="h-captcha" data-captcha="true" data-size="compact" style="grid-column:1/-1;min-width:0"></div>
       <div class="gi-form-foot">
         <button type="submit" class="btn btn-lg btn-primary"><i class="fa fa-paper-plane" aria-hidden="true"></i> <span data-i18n="gi.c.send">Send message</span></button>
-        <span class="gi-form-note" data-i18n="gi.c.note">All fields are required.</span>
+        <span class="gi-form-note"><i class="fa fa-shield-halved" aria-hidden="true"></i> <span data-i18n="cf.spam">Spam protection by hCaptcha</span></span>
         <p class="gi-form-status" id="cfStatus" role="status" aria-live="polite"></p>
       </div>
     </form>
+    <div class="cf-links">
+      <h3><span data-i18n="cf.talk">Prefer to talk?</span></h3>
+      <a href="tel:+6075353356"><i class="fa fa-phone" aria-hidden="true"></i><span><small><span data-i18n="cf.call">Call us</span></small>+607-535 3356</span></a>
+      <a href="https://wa.me/60169567861"><i class="fab fa-whatsapp" aria-hidden="true"></i><span><small>WhatsApp</small>+60 16-956 7861</span></a>
+      <a href="mailto:enquiry@amitabhafoundation.my"><i class="fa fa-envelope" aria-hidden="true"></i><span><small><span data-i18n="cf.mail">Foundation email</span></small>enquiry@amitabhafoundation.my</span></a>
+      <a href="https://www.google.com/maps/place/115,+Jalan+Dato+Sulaiman,+Taman+Abad,+80250+Johor+Bahru,+Johor+Darul+Ta%27zim,+Malaysia/@1.4835556,103.7573321,16.6z/data=!4m6!3m5!1s0x31da6d372789beb3:0x56e9cb00896f4083!8m2!3d1.4840708!4d103.7570245!16s%2Fg%2F11rpl7wymg"><i class="fa fa-location-dot" aria-hidden="true"></i><span><small><span data-i18n="cf.visit">Children Home · Daily, 9 am–7 pm</span></small>115 &amp; 115A, Jalan Datuk Sulaiman, Taman Abad, 80250 Johor Bahru, Johor</span></a>
+    </div>
   </div>
 </section>
 
@@ -943,14 +1008,39 @@ document.querySelectorAll('.aos,.aos-l,.aos-r').forEach(el => aosObs.observe(el)
   const status = document.getElementById('cfStatus'), btn = form.querySelector('button[type="submit"]');
   const T = {
     en: { wait: 'Sending your message…', ok: 'Thank you! Your message has been sent. Our team will get back to you soon.', err: 'Sorry, your message could not be sent. Please check your internet connection and try again.',
-          phone: 'Please enter a valid phone number (numbers, spaces, + and - only).' },
+          phone: 'Enter a phone number with at least 7 digits.' },
     zh: { wait: '正在发送您的留言…', ok: '谢谢您！您的留言已成功发送，我们的团队会尽快与您联系。', err: '抱歉，留言发送失败。请检查网络连接后再试一次。',
-          phone: '请输入有效的电话号码（只限数字、空格、+ 和 -）。' }
+          phone: '请输入至少7位数字的电话号码。' }
   };
   const t = k => (document.documentElement.lang === 'zh' ? T.zh : T.en)[k];
   const say = (kind) => { status.className = 'gi-form-status ' + kind; status.textContent = t(kind); };
   /* a clear message, in the right language, when the phone number has letters in it */
   const phone = document.getElementById('cfPhone');
+  const message = form.querySelector('#cfMsg');
+  const hints = {
+    'Sponsor a child': ['Tell us about yourself and any preferences, such as an age group or how often you would like updates.', '请简单介绍自己及您的资助意愿，例如年龄组或希望多久收到一次近况。'],
+    'Volunteer': ['Tell us your interests, skills and when you are available.', '请告诉我们您的兴趣、技能和可参与的时间。'],
+    'Partner with us': ['Tell us about your organisation and how you would like to work together.', '请介绍您的机构及希望合作的方式。'],
+    'Seek help': ['How can we help? Please leave out sensitive personal details.', '我们可以如何帮助您？请勿填写敏感个人资料。'],
+    'General question': ['What would you like to know?', '您想了解什么？']
+  };
+  function updateFields() {
+    const zh = document.documentElement.lang === 'zh';
+    const needed = form.elements.reply_method.value !== 'Email';
+    phone.required = needed;
+    phone.setCustomValidity('');
+    form.querySelector('#cfOptional').hidden = needed;
+    form.querySelector('#cfNeeded').hidden = !needed;
+    form.querySelector('#cfName').placeholder = zh ? '例如：陈小明' : 'e.g. Aisha Rahman';
+    message.placeholder = hints[form.elements.enquiry_type.value][zh ? 1 : 0];
+    form.querySelector('#cfCount').textContent = message.value.length + ' / 1000';
+  }
+  form.addEventListener('change', updateFields);
+  message.addEventListener('input', () => {
+    form.querySelector('#cfCount').textContent = message.value.length + ' / 1000';
+  });
+  new MutationObserver(updateFields).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+  updateFields();
   phone.addEventListener('invalid', () => { if (phone.validity.patternMismatch) phone.setCustomValidity(t('phone')); });
   phone.addEventListener('input', () => phone.setCustomValidity(''));
   form.addEventListener('submit', async e => {
@@ -974,7 +1064,7 @@ document.querySelectorAll('.aos,.aos-l,.aos-r').forEach(el => aosObs.observe(el)
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.success) throw new Error(data.message || 'HTTP ' + res.status);
-      form.reset(); say('ok');
+      form.reset(); updateFields(); say('ok');
     } catch (err) {
       console.warn('Contact form:', err.message); say('err');
     } finally {
@@ -987,6 +1077,27 @@ document.querySelectorAll('.aos,.aos-l,.aos-r').forEach(el => aosObs.observe(el)
 /* ── English / 中文 switch (same mechanism as Elder Home lang.js) ── */
 (function(){
   const ZH = {
+    'cf.policy': '隐私政策',
+    'cf.intro': '请选择咨询主题并留言，我们会安排相关人员回复您。',
+    'cf.reply': '我们会通过电邮、电话或 WhatsApp 回复您。',
+    'cf.data': '我们会使用您的资料回复您的咨询。',
+    'cf.talk': '想直接联系我们？',
+    'cf.call': '致电我们',
+    'cf.mail': '总会电邮',
+    'cf.visit': '儿童小屋 · 每天上午9时至晚上7时',
+    'cf.topic': '您想了解什么？',
+    'cf.enquiry_type0': '资助孩子',
+    'cf.enquiry_type1': '当义工',
+    'cf.enquiry_type2': '企业合作',
+    'cf.enquiry_type3': '寻求帮助',
+    'cf.enquiry_type4': '一般咨询',
+    'cf.optional': '（选填）',
+    'cf.preference': '首选回复方式',
+    'cf.reply_method0': '电邮',
+    'cf.reply_method1': '电话',
+    'cf.reply_method2': 'WhatsApp',
+    'cf.consent': '我同意阿弥陀佛援助总会使用我的资料回复我的咨询。',
+    'cf.spam': '由 hCaptcha 提供防垃圾信息保护',
     'meta.title': '参与我们 | 阿弥陀佛援助总会儿童小屋',
     'nav.home': '首页', 'nav.care': '我们的照护', 'nav.stories': '故事', 'nav.moments': '温馨时刻', 'nav.faq': '常见问题', 'nav.seekHelp': '寻求帮助', 'nav.donate': '捐款', 'float.enquire': '立即咨询',
     'nav.donateNow': '立即捐款',
