@@ -1064,6 +1064,12 @@ document.querySelectorAll('.aos,.aos-l,.aos-r').forEach(el => aosObs.observe(el)
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.success) throw new Error(data.message || 'HTTP ' + res.status);
+      // Copy accepted enquiries separately. Never retry the email or store CAPTCHA credentials.
+      const {name,email,phone,enquiry_type,reply_method,message,consent}=body;
+      const copy=JSON.stringify({name,email,phone,enquiry_type,reply_method,message,consent});
+      const saveCopy=()=>fetch('contact-inbox.php',{method:'POST',headers:{'Content-Type':'application/json'},body:copy,keepalive:true,redirect:'error'})
+        .then(r=>{if(!r.ok)throw Error('Inbox copy unavailable')});
+      saveCopy().catch(()=>saveCopy()).catch(()=>console.warn('Email accepted but inbox copy failed.'));
       form.reset(); updateFields(); say('ok');
     } catch (err) {
       console.warn('Contact form:', err.message); say('err');
