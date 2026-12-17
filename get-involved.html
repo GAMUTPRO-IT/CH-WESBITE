@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Body font matches Elder Home (Plus Jakarta Sans); display font is Children Home's own (Fraunces) -->
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
 <style>
@@ -436,6 +436,7 @@ body{padding-top:var(--header-h)}
 .foot-logo2 img{width:120px;height:auto;filter:invert(1)}
 </style>
 <link rel="stylesheet" href="assets/css/sections.css?v=f48a2fe">
+<link rel="stylesheet" href="inner-pages.css?v=1">
 </head>
 <body>
 
@@ -463,7 +464,7 @@ body{padding-top:var(--header-h)}
       <!-- Logo goes to the main Amitabha Foundation website -->
       <a href="https://amitabhafoundation.my/" class="brand-logo" target="_blank" rel="noopener" aria-label="Amitabha Foundation website (opens in a new tab)"><img src="assets/af-logo.png" alt="Amitabha Foundation Children Home"></a>
       <!-- "Children Home" label goes back to the top of this page -->
-      <a href="index.html" class="brand-tag"><img src="assets/ch-logo.png" alt="Children Home" class="ch-logo"></a>
+      <a href="index.html" class="brand-tag">Children Home</a>
     </div>
     <nav class="nav">
       <a href="index.html" data-i18n="nav.home">Home</a>
@@ -471,6 +472,7 @@ body{padding-top:var(--header-h)}
       <a href="stories.html" data-i18n="nav.stories">Stories</a>
       <a href="moments.html" data-i18n="nav.moments">Moments</a>
       <a href="get-involved.html" class="on" aria-current="page" data-i18n="nav.involved">Get Involved</a>
+      <button class="follow-open" type="button" aria-haspopup="dialog" aria-controls="social"><i class="fa fa-heart" aria-hidden="true"></i><span data-i18n="nav.follow">Follow us</span></button>
     </nav>
     <div class="hdr-r">
       <div class="lang-dd"><button class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language: English (change language)"><i class="fa fa-globe" aria-hidden="true"></i><span class="lang-cur">EN</span><i class="fa fa-chevron-down lang-chev" aria-hidden="true"></i></button><div class="lang-menu" role="menu" hidden><button class="lang-opt" type="button" role="menuitemradio" data-lang="en" lang="en" aria-checked="true" aria-label="English">EN</button><button class="lang-opt" type="button" role="menuitemradio" data-lang="zh" lang="zh" aria-checked="false" aria-label="中文 (Chinese)">ZH</button></div></div>
@@ -485,14 +487,72 @@ body{padding-top:var(--header-h)}
     <a href="stories.html" data-i18n="nav.stories">Stories</a>
     <a href="moments.html" data-i18n="nav.moments">Moments</a>
     <a href="get-involved.html" class="on" aria-current="page" data-i18n="nav.involved">Get Involved</a>
+    <button class="follow-open" type="button" aria-haspopup="dialog" aria-controls="social"><i class="fa fa-heart" aria-hidden="true"></i><span data-i18n="nav.follow">Follow us</span></button>
     <a href="#" data-form="help" target="_blank" rel="noopener" class="mob-seek"><i class="seek-ic" aria-hidden="true"><svg viewBox="0.7 6.9 45.7 45.7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><g transform="translate(5.6 3.4) scale(.8)"><path d="M29 24.5C20.5 19 19.5 11.5 24.5 10C27 9.3 28.4 10.9 29 12.5C29.6 10.9 31 9.3 33.5 10C38.5 11.5 37.5 19 29 24.5Z"/></g><g transform="translate(0 -2.5) rotate(-22 24 37)"><path d="M4.5 31.5L11 29L17.5 41.5L11 44Z"/><path d="M11 29.5L17 28.2C20 27.6 22.5 28 25 29H32.5C35.2 29 35.6 32.3 33 32.8L26.5 33.8"/><path d="M17.5 41L23 42.4C27 43.4 31 42.5 34.2 40L42.8 32.8C44.4 31.4 42.4 28.8 40.4 29.9L34.5 33.2"/></g></svg></i> <span data-i18n="nav.seekHelp">Seek Help</span></a>
     <a href="#" data-donate target="_blank" rel="noopener" style="color:var(--brand-red);font-weight:700"><i class="fa fa-heart"></i> <span data-i18n="nav.donateNow">Donate Now</span></a>
     <div class="lang-dd mob-lang"><button class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language: English (change language)"><i class="fa fa-globe" aria-hidden="true"></i><span class="lang-cur">EN</span><i class="fa fa-chevron-down lang-chev" aria-hidden="true"></i></button><div class="lang-menu" role="menu" hidden><button class="lang-opt" type="button" role="menuitemradio" data-lang="en" lang="en" aria-checked="true" aria-label="English">EN</button><button class="lang-opt" type="button" role="menuitemradio" data-lang="zh" lang="zh" aria-checked="false" aria-label="中文 (Chinese)">ZH</button></div></div>
   </nav>
   <div class="hdr-progress" aria-hidden="true"><span></span></div>
 </header>
+<dialog id="social" aria-labelledby="follow-title">
+    <button class="follow-close" type="button" aria-label="Close" autofocus>×</button>
+    <div class="social-intro">
+      <div class="eyebrow" data-i18n="soc.eyebrow">Stay connected</div>
+      <h2 id="follow-title" class="section-h" data-i18n-html="soc.h2">Follow us on <em>social media</em></h2>
+      <p class="section-p" data-i18n="soc.p">See daily moments at the home, upcoming events and the latest news on your favourite platform.</p>
+    </div>
+    <div class="soc-cards">
+      <a class="soc-card" href="https://www.facebook.com/share/17yLE4x4mP/" target="_blank" rel="noopener" aria-label="Facebook: Amitabha Foundation (opens in a new tab)">
+        <span class="soc-ic soc-fb" aria-hidden="true"><i class="fab fa-facebook-f"></i></span>
+        <span class="soc-txt"><b>Facebook</b><small>Amitabha Foundation</small></span>
+      </a>
+      <a class="soc-card" href="https://www.instagram.com/amitabhamalaysia/" target="_blank" rel="noopener" aria-label="Instagram: @amitabhamalaysia (opens in a new tab)">
+        <span class="soc-ic soc-ig" aria-hidden="true"><i class="fab fa-instagram"></i></span>
+        <span class="soc-txt"><b>Instagram</b><small>@amitabhamalaysia</small></span>
+      </a>
+      <a class="soc-card" href="https://www.youtube.com/channel/UCfMzaH1XM3kerjHOsnTLPEQ" target="_blank" rel="noopener" aria-label="YouTube: Amitabha Foundation (opens in a new tab)">
+        <span class="soc-ic soc-yt" aria-hidden="true"><i class="fab fa-youtube"></i></span>
+        <span class="soc-txt"><b>YouTube</b><small>Amitabha Foundation</small></span>
+      </a>
+      <a class="soc-card" href="https://www.xiaohongshu.com/user/profile/64947ee5000000002a0375ca" target="_blank" rel="noopener" aria-label="XiaoHongShu: 小红书 (opens in a new tab)">
+        <span class="soc-ic soc-xhs" aria-hidden="true"><span lang="zh">小红书</span></span>
+        <span class="soc-txt"><b>XiaoHongShu</b><small lang="zh">小红书</small></span>
+      </a>
+    </div>
+</dialog>
+<script>
+(() => {
+  const panel = document.getElementById('social');
+  function showFollow() {
+    if (!panel.open) panel.showModal();
+  }
+  document.querySelectorAll('.follow-open').forEach(button => button.addEventListener('click', () => {
+    const menu = button.closest('.mob-menu');
+    if (menu) {
+      menu.classList.remove('open');
+      const toggle = document.querySelector('.burger');
+      toggle.classList.remove('open');
+      toggle.focus();
+    }
+    showFollow();
+  }));
+  panel.querySelector('.follow-close').onclick = () => panel.close();
+  panel.addEventListener('click', e => {
+    const r = panel.getBoundingClientRect();
+    if (e.target === panel && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) panel.close();
+  });
+  document.addEventListener('click', e => {
+    if (e.target.closest('a[href="#social"], a[href="index.html#social"]')) {
+      e.preventDefault();
+      showFollow();
+    }
+  }, true);
+  if (location.hash === '#social') showFollow();
+  window.addEventListener('hashchange', () => { if (location.hash === '#social') showFollow(); });
+})();
+</script>
 
-<!-- FIRST SCREEN: banner + first section (data-snap: one section at a time, see assets/css/sections.css) -->
+<!-- FIRST SCREEN: banner + first section -->
 <div class="snap-group" data-snap="first">
 <!-- PAGE BANNER -->
 <section class="page-hero">
@@ -712,9 +772,7 @@ body{padding-top:var(--header-h)}
         <a href="https://www.facebook.com/share/17yLE4x4mP/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
         <a href="https://www.instagram.com/amitabhamalaysia/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
         <a href="https://www.youtube.com/channel/UCfMzaH1XM3kerjHOsnTLPEQ" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-        <a href="https://www.tiktok.com/@amitabhafoundation" target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
         <a class="soc-text" href="https://www.xiaohongshu.com/user/profile/64947ee5000000002a0375ca" target="_blank" rel="noopener" aria-label="XiaoHongShu" lang="zh">小红书</a>
-        <a href="https://t.me/amitabhafoundation" target="_blank" rel="noopener" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
       </div>
     </div>
     <div class="foot-col">
@@ -801,7 +859,6 @@ window.addEventListener('scroll', () => hdr.classList.toggle('scrolled', window.
   function fit(){
     hdr.classList.remove('bt-compact', 'bt-hide', 'nav-burger');
     if (over()) hdr.classList.add('bt-compact');
-    if (over()) hdr.classList.add('bt-hide');
     if (over()) hdr.classList.add('nav-burger');
   }
   let raf = 0;
@@ -936,7 +993,8 @@ document.querySelectorAll('.aos,.aos-l,.aos-r').forEach(el => aosObs.observe(el)
     'foot.elder': '敬老院', 'foot.children': '儿童小屋', 'foot.dialysis': '洗肾中心', 'foot.assist': '阿弥陀佛援助', 'foot.c3': '联系我们', 'foot.hotline': '阿弥陀佛热线',
     'foot.copy': '© 2026 阿弥陀佛援助总会 (1179489T) · 儿童小屋 · 版权所有。', 'foot.disclaimer': '本网站部分图片为 AI 生成或图库照片，仅作说明与示意用途。',
     'float.tip': '有个孩子，正等待着只有您能给予的善意。',
-    'nav.involved': '参与我们',
+    'nav.involved': '参与我们', 'nav.follow': '关注我们',
+    'soc.eyebrow': '保持联系', 'soc.h2': '在<em>社交媒体</em>关注我们', 'soc.p': '在您常用的平台上，看看小屋的日常点滴、即将举行的活动和最新消息。',
     'ph.involved.h': '参与我们', 'ph.involved.p': '资助孩子、奉献时间当义工，或与我们企业合作——每一份支持都能改变孩子的一生。',
     'gi.eyebrow': '参与我们', 'gi.h2': '成为改变<em>孩子一生</em>的力量', 'gi.p': '每个孩子都值得拥有爱、关怀与光明的未来。我们为孤儿与弱势儿童提供安全温暖的成长环境，而您可以通过多种方式成为这份使命的一份子。', 'gi.w1.t': '资助孩子',
     'gi.w1.p': '温饱、住所、教育与医疗', 'gi.w2.t': '当义工', 'gi.w2.p': '与孩子们一起学习、玩耍与生活', 'gi.w3.t': '企业合作', 'gi.w3.p': '通过企业社会责任长期支持', 'gi.s.eyebrow': '资助孩子',
