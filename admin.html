@@ -915,7 +915,12 @@ function sameText(a, b) {
   const show = v => views.forEach(x => { $(x).hidden = x !== v; });
 
   if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url) || !key || !window.supabase) { show('vSetup'); return; }
-  const sb = window.supabase.createClient(url, key, { auth: { persistSession: true, autoRefreshToken: true } });
+  /* Supabase shares a sign-in lock between all admin tabs. If another tab gets stuck holding it (for example a
+     background tab that Chrome froze), Supabase would wait forever and this page would stay blank.
+     Wait at most 3 seconds for the lock, then carry on without it. */
+  const authLock = (name, timeout, fn) => window.supabase.navigatorLock(name, timeout < 0 ? 3000 : timeout, fn)
+    .catch(e => { if (e && (e.isAcquireTimeout || e.name === 'AbortError')) return fn(); throw e; });
+  const sb = window.supabase.createClient(url, key, { auth: { persistSession: true, autoRefreshToken: true, lock: window.supabase.navigatorLock ? authLock : undefined } });
 
   /* ── small helpers ─────────────────────────────────────────────────────── */
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
