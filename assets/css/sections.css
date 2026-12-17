@@ -136,21 +136,15 @@ body.menu-open .float-bar{opacity:0;visibility:hidden;pointer-events:none}
 .map-shield b{font-weight:600}
 .map-shield:hover span,.map-shield:focus-visible span{opacity:1;transform:none}
 
-/* ── One section at a time ──────────────────────────────────────────────────
-   On laptops and desktops (mouse or trackpad), every section fills the screen
-   and the scroll wheel moves to the next section. A section that is taller
-   than the screen scrolls normally until its end, so nothing is ever skipped.
-   On phones and tablets the page scrolls normally: iPhone/iPad Safari makes
-   forced snapping jerky inside long sections.
-   To make a new section part of this, give it  data-snap  in the HTML.        */
+/* Keep anchor targets below the sticky header. */
 :root{--snap-top:72px}                                   /* height of the slim header after scrolling */
 @media(max-width:640px){:root{--snap-top:60px}}
 @media (hover:hover) and (pointer:fine) and (min-height:540px){
-  html{scroll-snap-type:y mandatory;scroll-padding-top:var(--snap-top)}
+  html{scroll-padding-top:var(--snap-top)}
   section[id],#donate{scroll-margin-top:0}
-  [data-snap]{scroll-snap-align:start;min-height:calc(100vh - var(--snap-top));display:flex;flex-direction:column;justify-content:center}
+  [data-snap]{min-height:calc(100vh - var(--snap-top));display:flex;flex-direction:column;justify-content:center}
   [data-snap][hidden]{display:none}
-  [data-snap="first"]{min-height:calc(100vh - var(--header-h));justify-content:flex-start;scroll-margin-top:calc(var(--header-h) - var(--snap-top))}   /* the top of the page is a stop */
+  [data-snap="first"]{min-height:calc(100vh - var(--header-h));justify-content:flex-start;scroll-margin-top:calc(var(--header-h) - var(--snap-top))}
   [data-snap="last"]{justify-content:flex-start}
   .snap-fill{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center}
   .snap-grow{flex:1 0 auto}
