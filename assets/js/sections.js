@@ -281,7 +281,7 @@
     const locationLink = shortcut('location', 'location-dot', 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(address));
     locationLink.target = '_blank';
     locationLink.rel = 'noopener';
-    const enquiry = shortcut('enquiry', 'comment-sms', 'get-involved.html#contact');
+    const enquiry = shortcut('enquiry', 'comment-dots', 'get-involved.html#contact');
     wa.querySelector('.fl-label').removeAttribute('data-i18n');
     fbar.replaceChildren(phone, locationLink, enquiry, wa);
     const btn = document.createElement('button');
