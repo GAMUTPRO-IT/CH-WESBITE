@@ -232,6 +232,70 @@ dialog::backdrop{background:rgba(20,10,40,.55)}
 ol.steps{padding-left:1.2rem;display:flex;flex-direction:column;gap:.5rem;font-size:.92rem;color:var(--ink-2);margin:1rem 0}
 code{background:var(--purple-50);padding:.1rem .35rem;border-radius:5px;font-size:.85em}
 </style>
+<style>
+body:has(#vApp:not([hidden])){background:#f8f7fb;color:#201d32}
+body:has(#vApp:not([hidden])) main{max-width:1480px;padding:28px clamp(16px,2.7vw,44px) 60px}
+#vApp .tab{border:0;border-radius:10px;font-size:15px;padding:13px 14px;gap:12px}
+.tab i{width:19px;text-align:center}
+.tab:not(.on):hover{background:#f5f0fd}
+#unread{background:#fceef2;color:#af2144;border-radius:20px;margin-left:auto;font-size:13px;padding:1px 8px}
+#unread:empty,#dbErr:empty{display:none}
+#vApp .card,.metric{border:1px solid #eeebf2;box-shadow:0 3px 10px #201b3703;border-radius:19px;padding:clamp(17px,1.7vw,27px);min-width:0}
+#vApp h2,.metric strong{font:700 36px/1.15 Georgia,serif;letter-spacing:-.6px}
+#vApp small,#updated{font-size:14px;color:#675f76;line-height:1.5}
+#dbRefresh{margin-left:10px;border-radius:10px}
+.db-cards{grid-template-columns:2.1fr 1fr 1fr}
+.metric{background:white;color:inherit;font:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:10px;font-size:15px;font-weight:600}
+.metric:hover{box-shadow:0 4px 16px #37215a14;transform:translateY(-1px)}
+.metric strong{font-size:46px;margin-right:6px;vertical-align:middle}
+.metric:first-child{background:#693bb4;color:white;border:0;display:block;position:relative}
+.metric:first-child>div{margin:6px 0;font-size:clamp(17px,1.45vw,23px)}
+.metric:first-child>span{font-size:13px;letter-spacing:.03em}
+.metric em{float:right;border-radius:24px;background:white;color:#43286e;font-weight:700;font-style:normal;padding:10px 16px;font-size:14px}
+#vApp .metric footer{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;font-weight:500;align-items:center}
+.metric footer span:last-child{margin-left:auto}
+.mark{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--tone);margin-right:5px}
+.track{display:flex;overflow:hidden;height:9px;background:#eee9f7;border-radius:8px;margin:7px 0}
+.metric .track{background:#ffffff30;margin:14px 0 9px}
+.db-grid{grid-template-columns:minmax(0,2fr) minmax(275px,1fr);gap:20px}
+.db-grid h3{font-size:18px}
+.db-grid h3 button,.formBar,.emptyForm,.person{font:inherit;color:var(--purple);border:0;background:none;cursor:pointer}
+.db-grid h3 button{float:right;font-size:14px;padding:3px}
+.person{text-align:left;color:inherit;font-weight:700;max-width:100%;overflow-wrap:anywhere}
+.person small{display:block;font-weight:400}
+.db-table td,.db-table th{white-space:normal;padding:14px 6px;overflow-wrap:anywhere}
+.db-table th{text-transform:none;letter-spacing:0;font-size:13px}
+.db-table tr:last-child td{border:0}
+.db-table .pill{font-size:13px}
+.formBar{display:block;width:100%;text-align:left;font-size:15px;font-weight:700;color:inherit;margin:14px 0;overflow-wrap:anywhere}
+.formBar small{float:right;font-weight:400}
+.formBar i{background:#693bb4;border-radius:8px}
+.emptyForm{font-size:14px;color:#514561;background:#f6f5f9;border-radius:18px;padding:5px 10px;margin:6px 5px 0 0}
+#dbContent{grid-template-columns:1fr;gap:10px}
+#dbContent button{padding:14px 12px;gap:10px}
+#dbContent i{width:40px;height:40px;display:grid;place-items:center;background:#f1eafb;border-radius:12px;font-size:18px}
+#dbContent button:nth-child(2) i{background:#fff5de;color:#bb7707}
+#dbContent button:nth-child(3) i{background:#e4f9ee;color:#217852}
+#dbContent em{margin-left:auto;color:var(--purple);font-size:14px;font-style:normal}
+.bar:not(.now) i{background:#693bb4}
+@media(min-width:1051px){
+body:has(#vApp:not([hidden])){padding-left:245px}
+body:has(#vApp:not([hidden])) .top{position:fixed;inset:0 auto 0 0;width:245px;flex-direction:column;align-items:start;box-shadow:none;border-right:1px solid #efedf3;padding:18px;background:white;gap:10px;z-index:1}
+body:has(#vApp:not([hidden])) .top img{height:36px}
+body:has(#vApp:not([hidden])) .top .t{border:0;padding:0;font:700 16px Georgia,serif}
+#vApp .tabs{position:fixed;inset:115px auto 88px 14px;width:216px;z-index:2;flex-direction:column;flex-wrap:nowrap;overflow:auto;margin:0}
+#vApp .tab{flex-shrink:0}
+#vApp .tab:last-child{margin-top:auto;border-top:1px solid #efedf4}
+.top #who{margin:auto 0 0;display:grid;grid-template-columns:1fr auto;width:100%;gap:4px}
+#whoEmail{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#whoRole{justify-self:start}
+#signOut{grid-area:1/2/3/3;font-size:0;padding:10px;display:block}
+#signOut i{font-size:16px}
+}
+@media(max-width:1190px){.metric em{padding:7px 10px}.db-grid{grid-template-columns:minmax(0,1fr) 280px}.db-table td{font-size:13px}}
+@media(max-width:900px),(min-width:1051px) and (max-width:1150px){.db-grid{grid-template-columns:minmax(0,1fr)}.db-cards{grid-template-columns:1fr 1fr}.metric:first-child{grid-column:1/-1}.metric strong{font-size:36px}}
+@media(max-width:650px){#vApp .tabs{flex-wrap:nowrap;overflow:auto}#vApp .tab{white-space:nowrap}.bar span{max-width:32px;white-space:normal;line-height:1.3}.db-table thead{display:none}.db-table tr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:8px 0;border-bottom:1px solid #eee}.db-table td{border:0;padding:4px 0}.db-table td:nth-child(even){text-align:right}.db-table td:nth-child(2){grid-area:2/1;text-align:left}.db-table td:nth-child(3){grid-area:2/2;text-align:right}.metric em{float:none;display:block;width:fit-content;margin-bottom:10px}.metric:first-child>div{font-size:16px}.metric footer span:last-child{margin:0}.db-cards,.db-grid{gap:12px}.metric{padding:14px}.top .t{display:none}.db-grid h3{font-size:16px}.db-grid h3 button{font-size:13px}}
+</style>
 </head>
 <body>
 
@@ -279,7 +343,7 @@ code{background:var(--purple-50);padding:.1rem .35rem;border-radius:5px;font-siz
     <div class="note warn" id="sqlOld" style="margin-bottom:1.2rem" hidden><i class="fa fa-database"></i><div><b>One more step to turn on Users &amp; roles, assigning responses and the Activity log:</b> run the updated <code>supabase/children-home-setup.sql</code> in Supabase (SQL Editor → New query → paste → Run), then reload this page. Nothing is deleted.</div></div>
     <nav class="tabs" role="tablist">
       <button class="tab on" type="button" data-tab="dashboard" role="tab" aria-selected="true"><i class="fa fa-chart-pie"></i> Dashboard</button>
-      <button class="tab" type="button" data-tab="sheets" role="tab" aria-selected="false"><i class="fa fa-inbox"></i> Form responses</button>
+      <button class="tab" type="button" data-tab="sheets" role="tab" aria-selected="false"><i class="fa fa-inbox"></i> Form responses <span id="unread"></span></button>
       <button class="tab" type="button" data-tab="programs" role="tab" aria-selected="false"><i class="fa fa-hands-holding-child"></i> Programs</button>
       <button class="tab" type="button" data-tab="moments" role="tab" aria-selected="false"><i class="fa fa-camera"></i> Moments</button>
       <button class="tab" type="button" data-tab="users" role="tab" aria-selected="false" data-admin-only hidden><i class="fa fa-users"></i> Users</button>
@@ -290,21 +354,20 @@ code{background:var(--purple-50);padding:.1rem .35rem;border-radius:5px;font-siz
     <!-- DASHBOARD -->
     <div data-panel="dashboard">
       <div class="sec-head">
-        <div><h2>Dashboard</h2><p class="sub">An overview of your form responses and website content.</p></div>
-        <button class="btn btn-g btn-s" type="button" id="dbRefresh"><i class="fa fa-rotate"></i> Refresh</button>
+        <div><small id="today"></small><h2>Dashboard</h2></div>
+        <div><small id="updated" aria-live="polite"></small>        <button class="btn btn-g btn-s" type="button" id="dbRefresh"><i class="fa fa-rotate"></i> Refresh</button></div>
       </div>
-      <div class="note" id="dbConnect" style="margin-bottom:1rem" hidden><i class="fa fa-link"></i><div><b>Connect your Google Sheet</b> to see your form responses here. <button class="btn btn-p btn-s" type="button" id="dbGoConnect" style="margin-left:.4rem">Connect now</button></div></div>
+      <div class="note" id="dbConnect" style="margin-bottom:1rem" hidden><i class="fa fa-link"></i><div><b>Connect your Google Sheet</b> to include Google Forms. <button class="btn btn-p btn-s" type="button" id="dbGoConnect" style="margin-left:.4rem">Connect now</button></div></div>
       <div class="note warn" id="dbOld" style="margin-bottom:1rem" hidden><i class="fa fa-circle-up"></i><div><b>Update your Apps Script</b> to see dates and the weekly chart: Form responses → <b>Connection</b> → <b>Copy code</b>, paste it into Apps Script, then <b>Deploy → Manage deployments → ✏ Edit → Version: New version → Deploy</b>.</div></div>
       <p class="err" id="dbErr" role="alert"></p>
       <div class="note mine" id="dbMine" style="margin-bottom:1rem" hidden><i class="fa fa-user-check"></i><div id="dbMineText"></div><button class="btn btn-p btn-s" type="button" id="dbMineGo">Show them</button></div>
       <div class="db-cards" id="dbCards"></div>
       <div class="db-grid" id="dbResp">
-        <div class="card"><h3>Responses by form</h3><div class="donut" id="dbByForm"></div></div>
-        <div class="card"><h3>By status</h3><div class="donut" id="dbByStatus"></div></div>
-        <div class="card wide"><h3>Responses per week</h3><p class="help" id="dbWeeksNote" style="margin:-.5rem 0 .4rem">Last 8 weeks, all forms</p><div class="bars" id="dbWeeks"></div></div>
-        <div class="card wide"><h3>By form</h3><div style="overflow-x:auto"><table class="db-table" id="dbTable"></table></div></div>
+        <div class="card"><h3>Latest responses <button id="viewAll">View all →</button></h3><div style="overflow-x:auto"><table class="db-table" id="dbTable"></table></div></div>
+        <div class="card"><h3>Responses by form</h3><div id="dbByForm"></div></div>
+        <div class="card"><h3>Responses per week</h3><p class="help" id="dbWeeksNote" style="margin:-.5rem 0 .4rem">Last 8 weeks, all forms</p><div class="bars" id="dbWeeks"></div></div>
+        <div class="card"><h3>Website content</h3><div class="db-content" id="dbContent"></div></div>
       </div>
-      <div class="card" style="margin-top:1rem"><h3 style="font-size:1rem;font-weight:800;margin-bottom:.8rem">Website content</h3><div class="db-content" id="dbContent"></div></div>
     </div>
 
     <div data-panel="programs" hidden>
@@ -325,7 +388,7 @@ code{background:var(--purple-50);padding:.1rem .35rem;border-radius:5px;font-siz
 
     <div data-panel="sheets" hidden>
       <div class="sec-head">
-        <div><h2>Form responses</h2><p class="sub">Answers from your Google Forms, read straight from your Google Sheet.</p></div>
+        <div><h2>Form responses</h2><p class="sub">Google Forms and website copies of new Web3Forms enquiries. Check email to confirm delivery.</p></div>
         <div class="acts" id="rsActs" hidden>
           <button class="btn btn-g btn-s" type="button" id="rsRefresh"><i class="fa fa-rotate"></i> Refresh</button>
           <a class="btn btn-g btn-s" id="rsOpen" href="#" target="_blank" rel="noopener"><i class="fa fa-arrow-up-right-from-square"></i> Open in Google Sheets</a>
@@ -1128,8 +1191,65 @@ function sameText(a, b) {
     const longest = vals.reduce((a, v) => v.length > a.length ? v : a, '');   // the longest answer is usually the request itself
     return longest.length >= 25 ? longest : vals.slice(0, 3).join(' · ');
   }
-  async function fingerprint(tab, i) {
-    const base = tab + '\n' + (RS.stamps[i] || RS.rows[i][0] || '') + '\n' + (RS.rows[i][1] || '');
+  const WEB = 'Web3Forms';
+  let webRows, focusKey, requestId = 0;
+  async function websiteRows() {
+    const {data:{session}} = await sb.auth.getSession();
+    if (!session) throw Error('Please sign in again.');
+    const res = await fetch('contact-inbox.php',{method:'POST',cache:'no-store',redirect:'error',
+      headers:{'Content-Type':'application/json'},body:JSON.stringify({read:session.access_token})});
+    if (!res.ok) throw Error('Website inbox unavailable.');
+    const {rows} = await res.json();
+    if (!Array.isArray(rows)) throw Error('Invalid response.');
+    return {header:['Received','Name','Email','Phone','Enquiry type','Best way to reply','Message','Consent'],
+      rows, stamps:rows.map(r=>r[0]), total:rows.length};
+  }
+  async function sources(action, target) {
+    const sheet = async () => {
+      if (!RS.url) return {tabs:[],version:2};
+      try { return await callScript({action}); }
+      catch(e) {
+        if (action==='overview' && /unknown request/i.test(e.message)) return callScript({action:'list'});
+        throw e;
+      }
+    };
+    const [google,web] = await Promise.allSettled([sheet(),websiteRows()]);
+    webRows = web.value;
+    const result = google.value || {tabs:[],version:2};
+    if (webRows) result.tabs.push({name:WEB,count:webRows.total,stamps:webRows.stamps});
+    const errors = [];
+    if (!webRows) errors.push('Web3Forms copies are unavailable. Check the enquiry mailbox.');
+    if (google.reason) errors.push('Google Sheets unavailable. Check Connection.');
+    $(target).textContent = errors.join(' ');
+    if (!webRows && !google.value?.tabs.length) throw Error(errors.join(' '));
+    return result;
+  }
+  async function readForm(tab) {
+    if (tab!==WEB) return callScript({action:'rows',tab});
+    return webRows || websiteRows();
+  }
+  async function latest(tabs,acts) {
+    const states = new Map(acts.map(a=>[a.response_key,a.status]));
+    const items = [];
+    let failed = false;
+    await Promise.all(tabs.filter(t=>t.count).map(async t=>{
+      try {
+        const src = await readForm(t.name), cols = findCols(src.header);
+        await Promise.all(src.rows.slice(0,4).map(async (row,i)=>{
+          const key = await fingerprint(t.name,i,src);
+          items.push({key,tab:t.name,stamp:Date.parse(src.stamps?.[i]||row[0])||0,
+            name:row[cols.name]||'Response',email:row[cols.email],status:states.get(key)||'new'});
+        }));
+      } catch { failed=true; }
+    }));
+    $('dbTable').innerHTML='<thead><tr><th>Name</th><th>Form</th><th>Received</th><th>Status</th></tr></thead><tbody>'+
+      items.sort((a,b)=>b.stamp-a.stamp).slice(0,4).map(x=>
+      '<tr data-tab="'+esc(x.tab)+'" data-key="'+x.key+'"><td><button class="person">'+esc(x.name)+'<small>'+esc(x.email)+'</small></button></td><td>'+esc(x.tab)+'</td><td>'+(x.stamp?esc(fmtDay(new Date(x.stamp))):'—')+'</td><td>'+pill(x.status)+'</td></tr>').join('')+'</tbody>';
+    if (failed) $('dbErr').textContent+=' Some recent responses could not load.';
+    if (!items.length) $('dbTable').textContent=failed?'Try refreshing the responses.':'No responses yet.';
+  }
+  async function fingerprint(tab, i, src=RS) {
+    const base = tab + '\n' + (src.stamps?.[i] || src.rows[i][0] || '') + '\n' + (src.rows[i][1] || '');
     const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(base));
     return Array.from(new Uint8Array(h), b => b.toString(16).padStart(2, '0')).join('');
   }
@@ -1144,12 +1264,12 @@ function sameText(a, b) {
     try { await loadRsSettings(); } catch (e) { $('rsLoading').hidden = true; $('rsView').hidden = false; $('rsErr').textContent = friendly(e); return; }
     $('rsLoading').hidden = true;
     $('rsWait').hidden = true;
-    if (!RS.url) { if (isAdmin()) showSetup(); else { $('rsWait').hidden = false; $('rsSetup').hidden = true; $('rsView').hidden = true; } return; }
-    if (!RS.viewer) showViewer(); else if ($('rsView').hidden && $('rsSetup').hidden) showViewer();
+
+    if (!$('rsSetup').hidden) return; if(!RS.viewer || $('rsView').hidden)showViewer();
   }
   function showSetup() {
     $('rsSetup').hidden = false; $('rsView').hidden = true; $('rsActs').hidden = true; $('rsSetupErr').textContent = '';
-    $('rsUrl').value = RS.url; $('rsCancel').hidden = !RS.url;
+    $('rsUrl').value = RS.url; $('rsCancel').hidden = false;
     $('rsCode').textContent = $('gasCode').textContent.trim().replace("const SECRET = 'PASTE-YOUR-SECRET-HERE';", "const SECRET = '" + RS.secret + "';");
   }
   function showViewer() { RS.viewer = true; $('rsSetup').hidden = true; $('rsView').hidden = false; $('rsActs').hidden = false; loadTabs(true); startAuto(); }
@@ -1177,9 +1297,9 @@ function sameText(a, b) {
   /* ── the forms (spreadsheet tabs) ── */
   async function loadTabs(reloadRows) {
     $('rsErr').textContent = '';
-    let j; try { j = await callScript({ action: 'list' }); } catch (e) { $('rsErr').textContent = friendly(e); return; }
+    let j; try { j = await sources('list','rsErr'); } catch (e) { $('rsErr').textContent = friendly(e); return; }
     $('rsOld').hidden = !oldScript(j);
-    $('rsTitle').textContent = j.title; $('rsOpen').href = j.url;
+    $('rsTitle').textContent = j.title || 'Website enquiries'; $('rsOpen').hidden = !j.url; if(j.url) $('rsOpen').href=j.url;
     $('rsUpdated').textContent = '· updated ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     const old = RS.tabs; RS.tabs = j.tabs || [];
     RS.tabs.forEach(t => { if (localStorage.getItem(seenKey(t.name)) === null) localStorage.setItem(seenKey(t.name), t.count); });
@@ -1187,7 +1307,7 @@ function sameText(a, b) {
     if (!RS.tab || !RS.tabs.some(t => t.name === RS.tab)) RS.tab = RS.tabs[0].name;
     renderChips();
     const before = old.find(t => t.name === RS.tab), now = RS.tabs.find(t => t.name === RS.tab);
-    if (reloadRows || !before || before.count !== now.count) loadRows(true);
+    if (reloadRows || !before || before.count !== now.count) loadRows(true,true);
   }
   function renderChips() {
     $('rsTabs').innerHTML = RS.tabs.map(t => {
@@ -1202,20 +1322,29 @@ function sameText(a, b) {
   });
 
   /* ── the responses of one form ── */
-  async function loadRows(keepSel) {
-    const selKey = keepSel && RS.sel >= 0 ? RS.keys[RS.sel] : null;
-    $('rsErr').textContent = ''; $('rsList').innerHTML = '<div class="ib-none"><i class="fa fa-spinner fa-spin"></i> Loading responses…</div>'; $('rsMore').hidden = true;
-    let j; try { j = await callScript({ action: 'rows', tab: RS.tab }); } catch (e) { $('rsList').innerHTML = ''; $('rsErr').textContent = friendly(e); return; }
+  async function loadRows(keepSel,fromList=false) {
+    const run=++requestId, tab=RS.tab, selKey=focusKey || (keepSel && RS.sel>=0 ? RS.keys[RS.sel] : null);
+    focusKey=null;
+    if (!fromList && !$('rsErr').textContent.includes('unavailable')) $('rsErr').textContent='';
+    RS.sel=-1; RS.rows=[]; RS.keys=[]; renderDetail();
+    $('rsOpen').hidden=tab===WEB;
+    $('rsList').textContent='Loading responses…'; $('rsMore').hidden=true;
+    let j, keys;
+    try {
+      j=await readForm(tab);
+      keys=await Promise.all(j.rows.map((_,i)=>fingerprint(tab,i,j)));
+    } catch(e) { if(run===requestId){$('rsList').textContent='';$('rsErr').textContent=friendly(e)} return; }
+    const {data,error}=await sb.from('ch_response_actions').select('*').eq('tab',tab);
+    if(run!==requestId || RS.tab!==tab)return;
     RS.header = j.header || []; RS.rows = j.rows || []; RS.stamps = j.stamps || []; RS.total = j.total || 0; RS.cols = findCols(RS.header);
     if (j.url) $('rsOpen').href = j.url;
-    RS.keys = await Promise.all(RS.rows.map((_, i) => fingerprint(RS.tab, i)));
-    const { data, error } = await sb.from('ch_response_actions').select('*').eq('tab', RS.tab);
+    RS.keys=keys;
     if (error) $('rsErr').textContent = friendly(error);
     RS.acts = {}; (data || []).forEach(a => { RS.acts[a.response_key] = a; });
     const seen = +localStorage.getItem(seenKey(RS.tab)) || 0;
     RS.fresh = Math.max(0, RS.total - seen); localStorage.setItem(seenKey(RS.tab), RS.total); renderChips();
     RS.sel = selKey ? RS.keys.indexOf(selKey) : -1; RS.shown = 50;
-    renderStatusFilter(); renderList(); renderDetail();
+    renderStatusFilter(); renderList(); renderDetail(); if (RS.sel>=0) $('rsInbox').classList.add('open');
   }
   function renderStatusFilter() {
     const n = { all: RS.rows.length, new: 0, in_progress: 0, done: 0 };
@@ -1306,24 +1435,16 @@ function sameText(a, b) {
     RS.acts[key] = row; renderStatusFilter(); renderList(); renderDetail();   // show the change straight away
     const { error } = await sb.from('ch_response_actions').upsert(row);
     if (error) { if (prev) RS.acts[key] = prev; else delete RS.acts[key]; renderStatusFilter(); renderList(); renderDetail(); toast(friendly(error), true); return; }
+    if ('status' in change && prev?.status!==row.status) {
+      const delta=Number(row.status==='new')-Number((prev?.status||'new')==='new');
+      $('unread').textContent=Math.max(0,Number($('unread').textContent)+delta)||'';
+    }
     toast('status' in change ? 'Marked as ' + ST[row.status].label + '.' : 'assigned_to' in change
       ? (row.assigned_to ? 'Assigned to ' + (row.assigned_to === MY_ID ? 'you' : teamName(row.assigned_to)) + '.' : 'Unassigned.') : 'Note saved.');
   }
 
   /* ── Dashboard ── */
-  function donut(el, items, centre) {
-    const total = items.reduce((a, b) => a + b.value, 0), R = 58, C = 2 * Math.PI * R, parts = items.filter(x => x.value > 0);
-    let off = 0;
-    const segs = total ? parts.map(x => {
-      const len = x.value / total * C, gap = parts.length > 1 ? Math.min(2, len / 3) : 0;
-      const seg = '<circle r="' + R + '" cx="80" cy="80" fill="none" stroke="' + x.color + '" stroke-width="24" stroke-dasharray="' + (len - gap) + ' ' + (C - len + gap) + '" stroke-dashoffset="' + (-off) + '" transform="rotate(-90 80 80)"><title>' + esc(x.label) + ': ' + x.value + '</title></circle>';
-      off += len; return seg;
-    }).join('') : '<circle r="' + R + '" cx="80" cy="80" fill="none" stroke="#eee8f5" stroke-width="24"/>';
-    el.innerHTML = '<svg viewBox="0 0 160 160" role="img" aria-label="' + esc(items.map(x => x.label + ' ' + x.value).join(', ')) + '">' + segs
-      + '<text x="80" y="80" text-anchor="middle" class="d-n">' + total.toLocaleString() + '</text><text x="80" y="99" text-anchor="middle" class="d-l">' + esc(centre) + '</text></svg>'
-      + '<ul class="legend">' + items.map(x => '<li><span class="sw" style="background:' + x.color + '"></span><span>' + esc(x.label) + '</span><b>' + x.value.toLocaleString() + '</b><span class="pct">'
-      + (total ? Math.round(x.value / total * 100) : 0) + '%</span></li>').join('') + '</ul>';
-  }
+
   function weeks(stamps) {
     const mon = d => { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return x.getTime(); };
     const now = mon(new Date()), w = [];
@@ -1332,67 +1453,75 @@ function sameText(a, b) {
     const max = Math.max(1, ...w.map(x => x.n));
     $('dbWeeks').innerHTML = w.map((x, k) => '<div class="bar' + (k === 7 ? ' now' : '') + '" title="Week of ' + esc(fmtDay(new Date(x.t))) + ': ' + x.n + '"><b>' + x.n + '</b><i style="height:' + Math.max(2, x.n / max * 150) + 'px"></i><span>'
       + (k === 7 ? 'This week' : new Date(x.t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })) + '</span></div>').join('');
-    $('dbWeeksNote').textContent = 'Last 8 weeks, all forms · ' + w.reduce((a, b) => a + b.n, 0) + ' responses';
-  }
-  function statCard(key, label, value, sub, color, go) {
-    return '<button class="stat" type="button" data-go="' + go + '"><span class="k">' + (color ? '<span class="dot" style="background:' + color + '"></span>' : '<i class="fa fa-inbox"></i>') + esc(label)
-      + '</span><span class="v">' + (value === null ? '–' : value.toLocaleString()) + '</span><span class="s">' + esc(sub) + '</span></button>';
+    const count=w.reduce((a,b)=>a+b.n,0);
+    $('dbWeeksNote').textContent='Last 8 weeks · '+count+' response'+(count===1?'':'s');
   }
   function renderCards(t) {
-    $('dbCards').innerHTML = statCard('all', 'All responses', t ? t.total : null, t ? 'across ' + t.forms + ' forms' : 'connect your sheet', '', 'all')
-      + statCard('new', 'Need action', t ? t.new : null, 'marked New', ST.new.color, 'new')
-      + statCard('in_progress', 'In progress', t ? t.in_progress : null, 'being handled', ST.in_progress.color, 'in_progress')
-      + statCard('done', 'Done', t ? t.done : null, 'finished', ST.done.color, 'done');
+    if (!t) { $('dbCards').textContent=''; $('unread').textContent=''; return; }
+    const pct = n => t.total ? Math.round(n*100/t.total) : 0;
+    const keys = Object.keys(ST), colors=['#ff9fb6','#ffc366','#7cd8ad'];
+    const dot = color => '<i class="mark" style="--tone:'+color+'"></i>';
+    $('unread').textContent=t.new||'';
+    $('dbCards').innerHTML='<button class="metric" data-go="'+(t.new?'new':'all')+'"><em>'+(t.new?'Review now':'View all')+' →</em><span>'+(t.new?'NEEDS YOUR ACTION':'INBOX OVERVIEW')+'</span><div><strong>'+t.new+'</strong> new response'+(t.new===1?'':'s')+' to review</div>'+
+    '<span class="track">'+keys.map((k,i)=>'<i style="background:'+colors[i]+';flex:'+t[k]+'"></i>').join('')+'</span><footer>'+
+    keys.map((k,i)=>'<span>'+dot(colors[i])+ST[k].label+' '+t[k]+'</span>').join('')+'<span>'+t.total+' across '+t.forms+' form'+(t.forms===1?'':'s')+'</span></footer></button>'+
+    keys.slice(1).map(k=>'<button class="metric" data-go="'+k+'"><span>'+dot(ST[k].color)+ST[k].label+'</span><strong>'+t[k]+'</strong><small>'+(k==='done'?'Finished':'Being handled')+' · '+pct(t[k])+'%</small></button>').join('');
+    $('dbByForm').innerHTML=DB.rows.filter(r=>r.total).sort((a,b)=>b.total-a.total).map(r=>
+      '<button class="formBar" data-form="'+esc(r.name)+'"><small>'+r.total+' · '+pct(r.total)+'%</small>'+esc(r.name)+'<span class="track"><i style="width:'+pct(r.total)+'%"></i></span></button>').join('')+
+      (DB.rows.some(r=>!r.total)?'<small style="display:block">No responses yet</small>':'')+
+      DB.rows.filter(r=>!r.total).map(r=>'<button class="emptyForm" data-form="'+esc(r.name)+'">'+esc(r.name)+'</button>').join('');
   }
+  $('dbByForm').onclick=e=>{const b=e.target.closest('[data-form]');if(b){RS.filter='all';openResponses(b.dataset.form)}};
+  $('viewAll').onclick=()=>{RS.filter='all';openResponses(null)};
+  $('today').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
   $('dbCards').addEventListener('click', e => {
     const b = e.target.closest('[data-go]'); if (!b) return;
-    if (!RS.url) { openTab('sheets'); return; }
+
     const go = b.dataset.go; RS.filter = go;
     // open a form that has responses with this status (the one with the most), not just the last one viewed
     const pick = go === 'all' ? null : DB.rows.filter(r => r[go] > 0).sort((x, y) => y[go] - x[go])[0];
     openResponses(pick ? pick.name : null);
   });
-  $('dbTable').addEventListener('click', e => { const tr = e.target.closest('tr[data-tab]'); if (tr) { RS.filter = 'all'; openResponses(tr.dataset.tab); } });
-  $('dbGoConnect').addEventListener('click', () => openTab('sheets'));
+  $('dbTable').onclick=e=>{const tr=e.target.closest('tr[data-key]');if(tr){focusKey=tr.dataset.key;RS.filter='all';openResponses(tr.dataset.tab)}};
+  $('dbGoConnect').onclick=()=>{openTab('sheets');showSetup()};
   $('dbMineGo').addEventListener('click', () => {
     RS.filter = 'all'; RS.assignee = 'me'; if ($('rsWho').options.length) $('rsWho').value = 'me';
     const top = Object.keys(DB.mine).sort((a, b) => DB.mine[b] - DB.mine[a])[0];
-    openResponses(top || null);
+    openResponses(top || null,true);
   });
   $('dbRefresh').addEventListener('click', () => loadDashboard());
-  function openResponses(tab) {
-    if (tab && tab !== RS.tab) { RS.tab = tab; RS.sel = -1; $('rsSearch').value = ''; if (RS.viewer) { renderChips(); loadRows(false); } }
-    else if (RS.viewer && RS.rows.length) { renderStatusFilter(); renderList(); }
+  function openResponses(tab,mine=false) {
+    if(!mine){RS.assignee='any';$('rsWho').value='any'}
+    $('rsSearch').value='';RS.sel=-1;
+    RS.tab=tab||DB.rows.find(x=>x.total)?.name||WEB;
+    if(RS.viewer)showViewer();
     openTab('sheets');
   }
   function renderContent() {
     const c = (list) => ({ pub: list.filter(x => x.published).length, draft: list.filter(x => !x.published).length });
     const p = c(programs), m = c(moments);
-    $('dbContent').innerHTML = '<button type="button" data-tabgo="programs"><i class="fa fa-hands-holding-child"></i><div><b>' + p.pub + ' program' + (p.pub === 1 ? '' : 's') + ' on the website</b><span>' + p.draft + ' draft' + (p.draft === 1 ? '' : 's') + '</span></div></button>'
-      + '<button type="button" data-tabgo="moments"><i class="fa fa-camera"></i><div><b>' + m.pub + ' moment' + (m.pub === 1 ? '' : 's') + ' on the website</b><span>' + m.draft + ' draft' + (m.draft === 1 ? '' : 's') + ' · plus the 3 older moments</span></div></button>';
+    const links=[['programs','heart','Programs',p.pub+' published · '+p.draft+' drafts','+ Add'],['moments','camera','Moments',m.pub+' published · '+m.draft+' drafts','+ Upload']];
+    if(isAdmin() && V3)links.push(['activity','clock-rotate-left','Activity log','Who changed what','View']);
+    $('dbContent').innerHTML=links.map(([tab,icon,title,sub,verb])=>'<button data-tabgo="'+tab+'"><i class="fa fa-'+icon+'"></i><div><b>'+title+'</b><span>'+sub+'</span></div><em>'+verb+'</em></button>').join('');
   }
-  $('dbContent').addEventListener('click', e => { const b = e.target.closest('[data-tabgo]'); if (b) openTab(b.dataset.tabgo); });
+  $('dbContent').onclick=e=>{
+    const b=e.target.closest('[data-tabgo]');if(!b)return;
+    const dest=b.dataset.tabgo;openTab(dest);
+    if(dest==='programs')$('addProgram').click();
+    if(dest==='moments')$('addMoment').click();
+  };
 
   let dbLoading = false; const DB = { rows: [], mine: {} };
   async function loadDashboard() {
     if (dbLoading) return; dbLoading = true; $('dbErr').textContent = ''; renderContent();
+    $('updated').textContent='Refreshing…'; $('dbRefresh').disabled=true;
     try {
-      try { await loadRsSettings(); } catch (e) { $('dbErr').textContent = friendly(e); return; }
-      if (!RS.url) {
-        $('dbConnect').hidden = false; $('dbGoConnect').hidden = !isAdmin(); $('dbResp').hidden = true; $('dbOld').hidden = true; $('dbMine').hidden = true;
-        if (!isAdmin()) $('dbConnect').querySelector('div').firstChild.textContent = 'Ask an Admin to connect the Google Sheet';
-        renderCards(null); return;
-      }
-      $('dbConnect').hidden = true; $('dbResp').hidden = false;
-      let ov, old = false;
-      try { ov = await callScript({ action: 'overview' }); }
-      catch (e) {
-        if (!/unknown request/i.test(e.message)) { $('dbErr').textContent = friendly(e); renderCards(null); return; }
-        old = true; ov = await callScript({ action: 'list' }).catch(() => null); if (!ov) { renderCards(null); return; }
-      }
-      $('dbOld').hidden = !(old || oldScript(ov));
+      await loadRsSettings();
+      $('dbConnect').hidden=!!RS.url||!isAdmin();
+      const ov=await sources('overview','dbErr');
+      $('dbOld').hidden=!oldScript(ov);
       const tabs = ov.tabs || [];
-      const { data: acts, error } = await sb.from('ch_response_actions').select(V3 ? 'tab,status,assigned_to' : 'tab,status');
+      const { data: acts, error } = await sb.from('ch_response_actions').select(V3 ? 'response_key,tab,status,assigned_to' : 'response_key,tab,status');
       if (error) $('dbErr').textContent = friendly(error);
       const by = {}; tabs.forEach(t => { by[t.name] = { in_progress: 0, done: 0 }; });
       (acts || []).forEach(a => { if (by[a.tab] && by[a.tab][a.status] !== undefined) by[a.tab][a.status]++; });
@@ -1408,17 +1537,11 @@ function sameText(a, b) {
       const sum = f => rows.reduce((a, r) => a + r[f], 0);
       const tot = { total: sum('total'), new: sum('new'), in_progress: sum('in_progress'), done: sum('done'), forms: rows.length };
       renderCards(tot);
-      donut($('dbByForm'), rows.map(r => ({ label: r.name, value: r.total, color: r.color })), 'responses');
-      donut($('dbByStatus'), Object.keys(ST).map(k => ({ label: ST[k].label, value: tot[k], color: ST[k].color })), 'responses');
-      weeks([].concat(...tabs.map(t => t.stamps || [])));
-      $('dbTable').innerHTML = '<thead><tr><th>Form</th><th class="num">Total</th><th class="num">New</th><th class="num">In progress</th><th class="num">Done</th><th>Latest response</th></tr></thead><tbody>'
-        + (rows.length ? rows.map(r => {
-          const d = r.last ? new Date(r.last) : null;
-          return '<tr data-tab="' + esc(r.name) + '"><td><span class="dot" style="background:' + r.color + ';margin-right:.5rem"></span><b>' + esc(r.name) + '</b></td><td class="num">' + r.total + '</td>'
-            + '<td class="num">' + (r.new ? '<span class="pill st-new">' + r.new + '</span>' : '0') + '</td><td class="num">' + r.in_progress + '</td><td class="num">' + r.done + '</td>'
-            + '<td>' + (d && !isNaN(d) ? esc(fmtDay(d)) + (ago(d) ? ' <span class="help">(' + ago(d) + ')</span>' : '') : '<span class="help">–</span>') + '</td></tr>';
-        }).join('') : '<tr><td colspan="6" class="help">No forms yet.</td></tr>') + '</tbody>';
-    } finally { dbLoading = false; }
+      weeks(tabs.flatMap(t=>t.stamps||[]));
+      await latest(tabs,acts||[]);
+      $('updated').textContent= $('dbErr').textContent?'Partial update':'Updated '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+    } catch(e){$('dbErr').textContent=friendly(e);$('updated').textContent='Refresh failed'}
+    finally {dbLoading=false;$('dbRefresh').disabled=false;}
   }
 
   /* while the admin page is open, check for new answers every 2 minutes */
