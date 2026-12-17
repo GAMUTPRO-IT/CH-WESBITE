@@ -247,57 +247,6 @@
   }
   addEventListener('scroll', () => { if (!spyRaf) spyRaf = requestAnimationFrame(spy); }, { passive: true });
 
-  /* ── One section at a time (laptops and desktops; the rules are in sections.css) ──
-     A turn of the wheel or a swipe on the trackpad goes straight to the next or previous
-     section. Inside a section taller than the screen it scrolls normally until that
-     section's end, so all of it can be read. */
-  const snapOn = matchMedia('(hover:hover) and (pointer:fine) and (min-height:540px)');
-  const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  function stops() {
-    const top = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-    const max = document.documentElement.scrollHeight - innerHeight;
-    return [...document.querySelectorAll('[data-snap]')].filter(el => el.getClientRects().length).map(el => {
-      const s = el.getBoundingClientRect().top + scrollY;
-      const start = el.dataset.snap === 'first' ? 0 : Math.min(max, Math.round(s - top));
-      return { start, end: Math.min(max, Math.max(start, Math.round(s + el.offsetHeight - innerHeight))) };
-    });
-  }
-  function wheelTarget(dir) {
-    const y = scrollY, list = stops();
-    const cur = list.find(k => y >= k.start - 2 && y <= k.end + 2);
-    if (!cur) return null;                                  // between stops (still moving): leave it to the browser
-    if (dir > 0) {
-      if (y < cur.end - 2) return null;                     // still inside a long section
-      const next = list.find(k => k.start > y + 2);
-      return next ? next.start : null;
-    }
-    if (y > cur.start + 2) return null;
-    const prev = list.filter(k => k.end < y - 2).pop();
-    return prev ? prev.end : null;                          // a long section is entered from its end
-  }
-  function scrollsItself(el, dir) {                         // a scrolling box inside the page (a pop-up, a text box…)
-    for (; el && el !== document.body && el !== document.documentElement; el = el.parentElement) {
-      const o = getComputedStyle(el).overflowY;
-      if ((o === 'auto' || o === 'scroll') && el.scrollHeight > el.clientHeight + 1)
-        if (dir > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0) return true;
-    }
-    return false;
-  }
-  let lockUntil = 0;
-  addEventListener('wheel', e => {
-    if (!snapOn.matches || e.ctrlKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-    if (document.documentElement.style.overflow === 'hidden' || document.body.style.overflow === 'hidden') return;   // a pop-up is open
-    const now = performance.now();
-    if (now < lockUntil) { e.preventDefault(); lockUntil = Math.max(lockUntil, now + 220); return; }   // swallow the rest of one swipe
-    const dir = Math.sign(e.deltaY);
-    if (scrollsItself(e.target, dir)) return;
-    const to = wheelTarget(dir);
-    if (to === null) return;
-    e.preventDefault();
-    lockUntil = now + 750;
-    window.scrollTo({ top: to, behavior: calm.matches ? 'auto' : 'smooth' });
-  }, { passive: false });
-
   /* A Google Map comes from another website, so while the mouse is over it the page never
      hears the scroll. A see-through cover passes the scroll to the page; one click on the
      map takes the cover away (until the mouse leaves) so the map can be dragged and zoomed. */
