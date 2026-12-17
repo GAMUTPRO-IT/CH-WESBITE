@@ -746,6 +746,7 @@ body{padding-top:var(--header-h)}
         </select>
       </div>
       <div class="gi-field full"><label for="cfMsg" data-i18n="gi.c.msg">Message</label><textarea id="cfMsg" name="message" rows="5" required maxlength="3000"></textarea></div>
+      <div class="h-captcha" data-captcha="true" data-size="compact" style="grid-column:1/-1;min-width:0"></div>
       <div class="gi-form-foot">
         <button type="submit" class="btn btn-lg btn-primary"><i class="fa fa-paper-plane" aria-hidden="true"></i> <span data-i18n="gi.c.send">Send message</span></button>
         <span class="gi-form-note" data-i18n="gi.c.note">All fields are required.</span>
@@ -955,9 +956,16 @@ document.querySelectorAll('.aos,.aos-l,.aos-r').forEach(el => aosObs.observe(el)
   form.addEventListener('submit', async e => {
     e.preventDefault();
     if (btn.disabled) return;
+    const body = Object.fromEntries(new FormData(form));
+    if (!body['h-captcha-response']?.trim()) {
+      status.className = 'gi-form-status err';
+      status.textContent = document.documentElement.lang === 'zh'
+        ? '请先完成人机验证。如果没有显示验证框，请刷新页面或通过 WhatsApp 联系我们。'
+        : 'Please complete the CAPTCHA. If it does not appear, refresh the page or contact us on WhatsApp.';
+      return;
+    }
     btn.disabled = true; say('wait');
     try {
-      const body = Object.fromEntries(new FormData(form));
       body.subject = 'New enquiry: ' + body.enquiry_type + ' (Children Home website)';   // the email subject shows the enquiry type
       const res = await fetch(form.action, {
         method: 'POST',
@@ -971,6 +979,7 @@ document.querySelectorAll('.aos,.aos-l,.aos-r').forEach(el => aosObs.observe(el)
       console.warn('Contact form:', err.message); say('err');
     } finally {
       btn.disabled = false;
+      window.hcaptcha?.reset();
     }
   });
 })();
@@ -1078,5 +1087,6 @@ document.querySelectorAll('.aos,.aos-l,.aos-r').forEach(el => aosObs.observe(el)
 })();
 </script>
 <script src="assets/js/sections.js?v=contact-dots"></script>
+<script src="https://web3forms.com/client/script.js" async defer></script>
 </body>
 </html>
