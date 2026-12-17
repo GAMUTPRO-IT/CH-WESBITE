@@ -267,26 +267,21 @@ footer{background:var(--navy-900);color:rgba(255,255,255,.5)}
 .gi-tape{position:absolute;top:-12px;left:50%;width:110px;height:28px;translate:-50% 0;rotate:-4deg;background:rgba(255,213,138,.8);box-shadow:0 2px 6px rgba(0,0,0,.08)}
 .gi-sticker{position:absolute;right:-4px;bottom:30px;width:58px;height:58px;z-index:2;overflow:visible;animation:dWobble 5s ease-in-out infinite alternate}
 .gi-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin:1.6rem 0 1rem}
-.gi-tier{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.1rem 1rem 1rem;display:flex;flex-direction:column;gap:.3rem}
-.gi-tier.featured{border-color:var(--sun);box-shadow:0 0 0 3px rgba(242,169,59,.18)}
+.gi-tier{position:relative;align-items:center;text-align:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.1rem 1rem 1rem;display:flex;flex-direction:column;gap:.3rem}
 .gi-tier-ic{width:38px;height:38px;border-radius:11px;background:var(--leaf-50);color:var(--leaf-700);display:flex;align-items:center;justify-content:center;font-size:.95rem;margin-bottom:.2rem;transition:transform .45s cubic-bezier(.2,.9,.3,1.4)}
-.gi-tier:hover .gi-tier-ic{transform:rotate(-10deg) scale(1.12)}
-.gi-tier.featured .gi-tier-ic{background:var(--sun);color:#fff}
 .gi-tier b{font-family:var(--display);font-size:1.6rem;font-weight:600;color:var(--navy-800);line-height:1.1}
 .gi-tier-t{font-size:.8rem;color:var(--ink-500);line-height:1.45}
 .gi-note{display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:var(--ink-500);margin-bottom:1.6rem}
 .gi-note i{color:var(--sun-d)}
 .gi-list{display:flex;flex-direction:column;gap:.8rem;margin:1.6rem 0 1.8rem}
-.gi-list li{display:flex;align-items:center;gap:.9rem;background:#fff;border:1px solid var(--line);border-radius:14px;padding:.75rem 1rem;font-weight:600;color:var(--ink-700);font-size:.95rem}
+.gi-list li{display:flex;align-items:center;gap:.9rem;padding:0;font-weight:600;color:var(--ink-700);font-size:.95rem}
 .gi-li-ic{width:40px;height:40px;border-radius:11px;flex-shrink:0;background:var(--leaf-50);color:var(--leaf-700);display:flex;align-items:center;justify-content:center;transition:transform .45s cubic-bezier(.2,.9,.3,1.4)}
-.gi-list li:hover .gi-li-ic{transform:rotate(-10deg) scale(1.12)}
 .gi-btns{display:flex;flex-wrap:wrap;gap:.7rem}
 /* tiers and list items pop in one after another, then settle into normal hover behaviour */
 .js .gi-stagger>*{opacity:0;transform:translateY(16px) scale(.96);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.9,.3,1.25);transition-delay:calc(var(--i,0) * .12s + .15s)}
 .js .gi-stagger.shown>*{opacity:1;transform:none}
 .js .gi-stagger.done>*{transition:transform var(--t),box-shadow var(--t),border-color var(--t);transition-delay:0s}
-.gi-tier:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--sun-l)}
-.gi-list li:hover{transform:translateX(6px);border-color:var(--leaf-400)}
+.gi-tier:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--leaf-400)}
 /* the menu has one more item now: tighten it, and switch to the ☰ menu a little earlier */
 @media(max-width:1440px){.nav a{padding:.55rem .65rem}}
 @media(max-width:1180px){.nav{display:none}.burger{display:flex}.hdr-r .btn-ghost{display:none}}
@@ -621,7 +616,7 @@ body{padding-top:var(--header-h)}
         <div class="gi-tiers gi-stagger">
           <div class="gi-tier" style="--i:0"><span class="gi-tier-ic"><i class="fa fa-pencil"></i></span><b>RM<span data-count="50">50</span></b><span class="gi-tier-t" data-i18n="gi.t1">School supplies for a child</span></div>
           <div class="gi-tier" style="--i:1"><span class="gi-tier-ic"><i class="fa fa-bowl-rice"></i></span><b>RM<span data-count="100">100</span></b><span class="gi-tier-t" data-i18n="gi.t2">A month of food &amp; healthcare for one child</span></div>
-          <div class="gi-tier featured" style="--i:2"><span class="gi-tier-ic"><i class="fa fa-house-chimney-user"></i></span><b>RM<span data-count="300">300</span></b><span class="gi-tier-t" data-i18n="gi.t3">A month of full care &amp; education for a child</span></div>
+          <div class="gi-tier" style="--i:2"><span class="gi-tier-ic"><i class="fa fa-house-chimney-user"></i></span><b>RM<span data-count="300">300</span></b><span class="gi-tier-t" data-i18n="gi.t3">A month of full care &amp; education for a child</span></div>
         </div>
         <p class="gi-note"><i class="fa fa-repeat"></i> <span data-i18n="gi.s.note">One-time and monthly sponsorship available.</span></p>
         <div class="gi-btns">
