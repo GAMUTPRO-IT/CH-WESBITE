@@ -1,6 +1,6 @@
 /* ════════════════════════════════════════════════════════════════════════════
    Children Home website: section menus in the top menu (all five pages),
-   one-section-at-a-time scrolling, the floating contact bubble, the privacy
+   the floating contact bubble, the privacy
    labels on pictures of children, and the pop-in of the section topics
    Point at a page name (Home, Our Care, Stories, Moments, Get Involved) to open a
    list of the sections on that page, then pick one to go straight to it.
@@ -53,8 +53,8 @@
   /* Stories page: these items press the matching filter button (All / Success / Children's) */
   const STORY_FILTER = { 'stories': 0, 'success-stories': 1, 'childrens-stories': 2 };
   const WORDS = {
-    en: { open: 'Show sections', bubble: 'How can we help?', bubbleOpen: 'Show Donate, Volunteer and WhatsApp', bubbleClose: 'Close' },
-    zh: { open: '显示本页内容', bubble: '我们能帮您什么？', bubbleOpen: '显示捐款、义工和 WhatsApp', bubbleClose: '关闭' }
+    en: { open: 'Show sections', bubble: 'How can we help?', bubbleOpen: 'Show contact options', bubbleClose: 'Close' },
+    zh: { open: '显示本页内容', bubble: '我们能帮您什么？', bubbleOpen: '显示联系方式', bubbleClose: '关闭' }
   };
 
   const zh = () => document.documentElement.lang === 'zh';
@@ -265,11 +265,25 @@
   new MutationObserver(relabelMaps).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   relabelMaps();
 
-  /* ── Floating contact bubble (bottom right) ──
-     The page's Donate / Volunteer / WhatsApp links stay as they are; this adds the round
-     bubble that opens and closes them. Styles: "Floating contact bubble" in sections.css. */
+  /* Shared contact shortcuts. Keep the page's configured WhatsApp link. */
   const fbar = document.querySelector('.float-bar');
   if (fbar) {
+    const address = '115 & 115A, Jalan Datuk Sulaiman, Taman Abad, 80250 Johor Bahru, Johor Darul Ta’zim';
+    const wa = fbar.querySelector('.float-wa');
+    const shortcut = (name, icon, href) => {
+      const a = document.createElement('a');
+      a.className = 'float-' + name;
+      a.href = href;
+      a.innerHTML = '<i aria-hidden="true" class="fa fa-' + icon + '"></i><span class="fl-label"></span>';
+      return a;
+    };
+    const phone = shortcut('phone', 'phone', 'tel:+6075353356');
+    const locationLink = shortcut('location', 'location-dot', 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(address));
+    locationLink.target = '_blank';
+    locationLink.rel = 'noopener';
+    const enquiry = shortcut('enquiry', 'comment-sms', 'get-involved.html#contact');
+    wa.querySelector('.fl-label').removeAttribute('data-i18n');
+    fbar.replaceChildren(phone, locationLink, enquiry, wa);
     const btn = document.createElement('button');
     btn.type = 'button'; btn.className = 'fb-toggle'; btn.setAttribute('aria-expanded', 'false');
     btn.innerHTML = '<i class="fa fa-comment-dots fb-chat" aria-hidden="true"></i><i class="fa fa-xmark fb-x" aria-hidden="true"></i><span class="fb-tip"></span>';
@@ -286,7 +300,13 @@
     links.forEach(a => a.addEventListener('click', () => setTimeout(() => setOpen(false), 150)));
     document.addEventListener('click', e => { if (!fbar.contains(e.target)) setOpen(false); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && fbar.classList.contains('fb-open')) { setOpen(false); btn.focus(); } });
-    const relabelBubble = () => { btn.querySelector('.fb-tip').textContent = w('bubble'); btn.setAttribute('aria-label', w(fbar.classList.contains('fb-open') ? 'bubbleClose' : 'bubbleOpen')); };
+    const relabelBubble = () => {
+      const labels = zh() ? ['电话', '位置', '提交咨询', 'WhatsApp'] : ['Phone', 'Location', 'Get enquiry', 'WhatsApp'];
+      links.forEach((a, i) => {
+        a.querySelector('.fl-label').textContent = labels[i];
+        a.setAttribute('aria-label', labels[i] + (a === phone ? ' +6075353356' : a === locationLink ? ' ' + address : ''));
+      });
+      btn.querySelector('.fb-tip').textContent = w('bubble'); btn.setAttribute('aria-label', w(fbar.classList.contains('fb-open') ? 'bubbleClose' : 'bubbleOpen')); };
     relabelBubble();
     new MutationObserver(relabelBubble).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   }
