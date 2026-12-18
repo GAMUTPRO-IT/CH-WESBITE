@@ -1067,10 +1067,35 @@ document.querySelectorAll('.aos,.aos-l,.aos-r').forEach(el => aosObs.observe(el)
       // Copy accepted enquiries separately. Never retry the email or store CAPTCHA credentials.
       const {name,email,phone,enquiry_type,reply_method,message,consent}=body;
       const copy=JSON.stringify({name,email,phone,enquiry_type,reply_method,message,consent});
-      const saveCopy=()=>fetch('contact-inbox.php',{method:'POST',headers:{'Content-Type':'application/json'},body:copy,keepalive:true,redirect:'error'})
-        .then(r=>{if(!r.ok)throw Error('Inbox copy unavailable')});
-      saveCopy().catch(()=>saveCopy()).catch(()=>console.warn('Email accepted but inbox copy failed.'));
-      form.reset(); updateFields(); say('ok');
+      const saveCopy = async () => {
+        const response = await fetch('contact-inbox.php', {
+          method:'POST', headers:{'Content-Type':'application/json'}, body:copy,
+          keepalive:true, redirect:'error', signal:AbortSignal.timeout(8000)
+        });
+        if (!response.ok || (await response.json()).saved !== true) throw Error('Copy unavailable');
+      };
+      form.reset(); updateFields();
+      try {
+        await saveCopy().catch(async () => {
+          await new Promise(resolve => setTimeout(resolve, 1200));
+          await saveCopy();
+        });
+        say('ok');
+      } catch {
+        const zh = document.documentElement.lang === 'zh';
+        status.className = 'gi-form-status err';
+        status.textContent = zh ? '邮件已提交，但网站未能确认保存。请勿重新提交。' :
+          'Your email was accepted, but we could not confirm the website copy. Please do not resubmit.';
+        const retry = document.createElement('button');
+        retry.type = 'button';
+        retry.textContent = zh ? '仅重试保存' : 'Retry saving only';
+        retry.onclick = async () => {
+          retry.disabled = true;
+          try { await saveCopy(); if (retry.isConnected) say('ok'); }
+          catch { retry.disabled = false; }
+        };
+        status.append(' ', retry);
+      }
     } catch (err) {
       console.warn('Contact form:', err.message); say('err');
     } finally {
