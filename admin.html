@@ -8,13 +8,13 @@
 <link rel="icon" href="assets/af-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <style>
 :root{
   --purple:#6a42b0;--purple-d:#51318a;--purple-50:#f5f0fb;--purple-100:#ebe2f7;
   --red:#ab1a1f;--ink:#1f3034;--ink-2:#4b5b5f;--ink-3:#7a888b;--line:#e7e2ee;--bg:#f7f5fa;--ok:#1d7a4f;--warn:#9a6a00;
-  --display:'Fraunces',Georgia,serif;--body:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --body:proximanova,"Proxima Nova",Figtree,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--display:var(--body);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--body);color:var(--ink);background:var(--bg);line-height:1.55;min-height:100vh}
@@ -241,7 +241,7 @@ body:has(#vApp:not([hidden])) main{max-width:1480px;padding:28px clamp(16px,2.7v
 #unread{background:#fceef2;color:#af2144;border-radius:20px;margin-left:auto;font-size:13px;padding:1px 8px}
 #unread:empty,#dbErr:empty{display:none}
 #vApp .card,.metric{border:1px solid #eeebf2;box-shadow:0 3px 10px #201b3703;border-radius:19px;padding:clamp(17px,1.7vw,27px);min-width:0}
-#vApp h2,.metric strong{font:700 36px/1.15 Georgia,serif;letter-spacing:-.6px}
+#vApp h2,.metric strong{font:700 36px/1.15 var(--display);letter-spacing:-.6px}
 #vApp small,#updated{font-size:14px;color:#675f76;line-height:1.5}
 #dbRefresh{margin-left:10px;border-radius:10px}
 .db-cards{grid-template-columns:2.1fr 1fr 1fr}
@@ -282,7 +282,7 @@ body:has(#vApp:not([hidden])) main{max-width:1480px;padding:28px clamp(16px,2.7v
 body:has(#vApp:not([hidden])){padding-left:245px}
 body:has(#vApp:not([hidden])) .top{position:fixed;inset:0 auto 0 0;width:245px;flex-direction:column;align-items:start;box-shadow:none;border-right:1px solid #efedf3;padding:18px;background:white;gap:10px;z-index:1}
 body:has(#vApp:not([hidden])) .top img{height:36px}
-body:has(#vApp:not([hidden])) .top .t{border:0;padding:0;font:700 16px Georgia,serif}
+body:has(#vApp:not([hidden])) .top .t{border:0;padding:0;font:700 16px var(--display)}
 #vApp .tabs{position:fixed;inset:115px auto 88px 14px;width:216px;z-index:2;flex-direction:column;flex-wrap:nowrap;overflow:auto;margin:0}
 #vApp .tab{flex-shrink:0}
 #vApp .tab:last-child{margin-top:auto;border-top:1px solid #efedf4}
