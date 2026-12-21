@@ -21,7 +21,6 @@
       ['explore', 'fa-compass', 'Explore', '探索'],
       ['contact', 'fa-location-dot', 'Get in touch', '联系我们'],
       ['social', 'fa-share-nodes', 'Social media', '社交媒体'],
-      ['donate', 'fa-hand-holding-heart', 'Donate', '捐款']
     ],
     'our-care.html': [
       ['support', 'fa-heart', 'Our programmes', '我们的计划'],
@@ -29,24 +28,20 @@
       ['education', '', 'Education & academic support', '教育与课业支持', 'sub'],
       ['growth', '', 'Emotional & social development', '情感与社交发展', 'sub'],
       ['gallery', 'fa-images', 'Life at the Home', '院内生活'],
-      ['donate', 'fa-hand-holding-heart', 'Donate', '捐款']
     ],
     'stories.html': [
       ['stories', 'fa-book-open', 'All stories', '全部故事'],
       ['success-stories', 'fa-star', 'Success Stories', '成功故事'],
       ['childrens-stories', 'fa-child-reaching', 'Children’s Stories', '孩子们的故事'],
-      ['donate', 'fa-hand-holding-heart', 'Donate', '捐款']
     ],
     'moments.html': [
       ['news', 'fa-camera-retro', 'News & moments', '新闻与温馨时刻'],
-      ['donate', 'fa-hand-holding-heart', 'Donate', '捐款']
     ],
     'get-involved.html': [
       ['ways', 'fa-handshake-angle', 'Ways to help', '参与方式'],
       ['sponsor', 'fa-hand-holding-heart', 'Sponsor a child', '资助孩子'],
       ['volunteer', 'fa-hands-holding-child', 'Volunteer', '当义工'],
       ['partner', 'fa-handshake', 'Corporate partnership', '企业合作'],
-      ['donate', 'fa-heart', 'Donate', '捐款'],
       ['contact', 'fa-envelope', 'Contact us', '联系我们']
     ]
   };
@@ -168,7 +163,7 @@
   /* ── phone menu (☰) ── */
   const mob = document.getElementById('mob-menu'), burger = document.getElementById('burger');
   if (mob) {
-    mob.querySelectorAll(':scope > a').forEach(a => {
+    mob.querySelectorAll(':scope > a:not([data-form])').forEach(a => {
       const page = pageOf(a.getAttribute('href'));
       if (!SECTIONS[page]) return;
       const row = document.createElement('div');
@@ -281,8 +276,9 @@
     const locationLink = shortcut('location', 'location-dot', 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(address));
     locationLink.target = '_blank';
     locationLink.rel = 'noopener';
-    const enquiry = shortcut('enquiry', 'comment-dots', 'get-involved.html#contact');
+    const enquiry = shortcut('enquiry', 'comment-dots', 'get-involved.html?topic=enquiry#contact');
     wa.querySelector('.fl-label').removeAttribute('data-i18n');
+    enquiry.dataset.form = "enquiry";
     fbar.replaceChildren(phone, locationLink, enquiry, wa);
     const btn = document.createElement('button');
     btn.type = 'button'; btn.className = 'fb-toggle'; btn.setAttribute('aria-expanded', 'false');
