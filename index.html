@@ -848,6 +848,32 @@ h2.section-h{font-size:clamp(28px,3vw,42px);line-height:1.16}
   .hero>.kid-tag{max-width:calc(100% - 1.5rem)}
 }
 </style>
+<style>
+/* Horizontal credentials: append more .ms or .cert entries in the existing lists. */
+#credentials .cred-track{
+  --gap:22px;display:flex;flex-flow:row nowrap;gap:var(--gap);width:100%;
+  overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;
+  padding:6px 0 14px;margin:24px auto 0;scrollbar-width:thin;scrollbar-color:var(--leaf-700) transparent
+}
+#credentials .cred-track>*{flex:0 0 calc((100% - var(--gap))/2);scroll-snap-align:start;min-width:0}
+#credentials .ms-thumb{aspect-ratio:16/9}
+#credentials .cred-certs{display:flex;flex-direction:column;gap:0;text-align:center}
+#credentials .cert-seal{order:-1;margin:10px auto}
+#credentials .cert-list{max-width:790px;align-items:flex-start}
+#credentials .cert-list .cert{position:relative;inset:auto;width:auto;transform:none;animation:none}
+#credentials .cred-ready{scrollbar-width:none}
+.cred-ready::-webkit-scrollbar{display:none}
+.cred-controls{display:flex;justify-content:center;align-items:center;gap:16px;margin:4px auto 24px}
+.cred-controls[hidden]{display:none}
+.cred-controls button{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--leaf-700);color:white;font-size:19px;cursor:pointer}
+.cred-controls button:disabled{background:#eee9f6;color:#817295;cursor:default}
+.cred-controls button:focus-visible,.cred-track:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.cred-controls output{font-size:17px;font-weight:700;color:var(--leaf-700);font-variant-numeric:tabular-nums}
+@media(max-width:760px){
+  #credentials .cred-track>*{flex-basis:100%}
+  #credentials .cert-list{max-width:380px}
+}
+</style>
 </head>
 <body>
 
@@ -1023,6 +1049,7 @@ h2.section-h{font-size:clamp(28px,3vw,42px);line-height:1.16}
 <section class="cred-band" id="credentials" data-snap>
   <div class="wrap cred-grid">
     <div class="cred-certs aos-l">
+      <div class="cert-list cred-track">
       <figure class="cert c1" data-lightbox="assets/img/cert-5-star.jpg">
         <img src="assets/img/cert-5-star.jpg" alt="Certificate: 5-Star Rating for Child Care Centres 2023 (Penarafan Bintang Pusat Jagaan Kanak-Kanak 2023), Johor" data-i18n-alt="alt.cert1" loading="lazy">
         <figcaption data-i18n="cred.cert1">5-Star Rating for Child Care Centres 2023 (Penarafan Bintang Pusat Jagaan Kanak-Kanak 2023)</figcaption>
@@ -1031,13 +1058,14 @@ h2.section-h{font-size:clamp(28px,3vw,42px);line-height:1.16}
         <img src="assets/img/cert-iso-9001.jpg" alt="ISO 9001:2015 certificate of registration" data-i18n-alt="alt.cert2" loading="lazy">
         <figcaption>ISO 9001:2015</figcaption>
       </figure>
+      </div>
       <div class="cert-seal"><strong>5★</strong><span data-i18n="cred.seal">Johor 2023</span></div>
     </div>
     <div class="aos-r d1">
       <div class="eyebrow" data-i18n="cred.eyebrow">Credentials</div>
       <h2 class="section-h" data-i18n-html="cred.h2">A home of <em>excellence and love</em></h2>
       <p class="section-p" data-i18n="cred.p">Our 5-Star rating and ISO 9001:2015 certification reflect not just the standards we meet, but the heart we pour into a loving, nurturing home for every child.</p>
-      <ol class="milestones">
+      <ol class="milestones cred-track">
         <li class="ms">
           <button class="ms-thumb" type="button" data-lightbox="assets/img/milestone-2023-5-star-award.jpg"><img src="assets/img/milestone-2023-5-star-award.jpg" alt="The 5-Star rating award ceremony for child care centres in Johor" data-i18n-alt="alt.ms1" loading="lazy"></button>
           <div><span class="ms-date" data-i18n="cred.ms1.d">2023</span><strong data-i18n="cred.ms1.t">5-Star Rating for Child Care Centres 2023 (Penarafan Bintang Pusat Jagaan Kanak-Kanak 2023)</strong><p data-i18n="cred.ms1.p">Awarded by the Department of Women, Family and Community Development, Johor State Government, at the state-level 5-Star rating ceremony for child care centres.</p></div>
@@ -1596,6 +1624,53 @@ document.querySelectorAll('.aos,.aos-l,.aos-r').forEach(el => aosObs.observe(el)
 })();
 </script>
 <script src="assets/js/sections.js?v=contact-1221"></script>
+<script>
+document.querySelectorAll('#credentials .cred-track').forEach(track => {
+  const controls = document.createElement('div');
+  controls.className = 'cred-controls';
+  controls.innerHTML = '<button type="button"><i class="fa fa-chevron-left" aria-hidden="true"></i></button><output></output><button type="button"><i class="fa fa-chevron-right" aria-hidden="true"></i></button>';
+  track.after(controls);
+  const [prev, count, next] = controls.children;
+  const cert = track.classList.contains('cert-list');
+  function sync() {
+    const zh = document.documentElement.lang === 'zh';
+    const label = cert ? (zh ? '证书' : 'certificates') : (zh ? '里程碑' : 'milestones');
+    track.setAttribute('aria-label', label);
+    prev.setAttribute('aria-label', (zh ? '上一项' : 'Previous ') + label);
+    next.setAttribute('aria-label', (zh ? '下一项' : 'Next ') + label);
+    const n = track.childElementCount;
+    const step = track.firstElementChild?.offsetWidth + parseFloat(getComputedStyle(track).gap);
+    controls.hidden = !n || track.scrollWidth <= track.clientWidth + 1;
+    track.tabIndex = controls.hidden ? -1 : 0;
+    if (controls.hidden) return;
+    const visible = Math.round((track.clientWidth + parseFloat(getComputedStyle(track).gap)) / step);
+    const last = n - visible;
+    const pos = Math.max(0, Math.min(last, Math.round(track.scrollLeft / step)));
+    prev.disabled = pos === 0;
+    next.disabled = pos === last;
+    const range = (pos + 1) + (visible > 1 ? '–' + (pos + visible) : '') + ' / ' + n;
+    if (count.textContent !== range) count.textContent = range;
+  }
+  function move(dir) {
+    const step = track.firstElementChild.offsetWidth + parseFloat(getComputedStyle(track).gap);
+    track.scrollBy({left:dir * step, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+  }
+  prev.onclick = () => move(-1);
+  next.onclick = () => move(1);
+  track.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    move(e.key === 'ArrowRight' ? 1 : -1);
+  });
+  track.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  new ResizeObserver(sync).observe(track);
+  new MutationObserver(sync).observe(track, {childList:true});
+  new MutationObserver(sync).observe(document.documentElement, {attributeFilter:['lang']});
+  track.classList.add('cred-ready');
+  sync();
+});
+</script>
 </body>
 </html>
 
