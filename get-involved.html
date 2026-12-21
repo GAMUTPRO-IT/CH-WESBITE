@@ -156,8 +156,9 @@ h2.section-h em{font-style:italic;color:var(--leaf-700);font-weight:500}
 
 /* Footer — same colour & structure as Elder Home */
 footer{background:var(--navy-900);color:rgba(255,255,255,.5)}
-.foot-top{max-width:var(--max);margin:auto;padding:clamp(2rem,5vw,3.5rem) clamp(.9rem,3.5vw,1.5rem) 2.5rem;display:grid;grid-template-columns:1.6fr 1fr 1fr 1.4fr;gap:2.5rem}
-.foot-brand img{height:54px;width:auto;margin-bottom:1rem;background:#fff;border-radius:10px;padding:6px 10px}
+.foot-top{max-width:var(--max);margin:auto;padding:clamp(2rem,5vw,3.5rem) clamp(.9rem,3.5vw,1.5rem) 2.5rem;display:grid;grid-template-columns:1.6fr 1fr 1.4fr 1fr;gap:2.5rem}
+.foot-brand h4{font-size:24px;line-height:1.25;color:#fff;margin-bottom:1rem}
+.foot-col h4 img{display:block;height:auto;width:160px;max-width:100%;background:#fff;border-radius:10px;padding:6px 10px}
 .foot-brand p{font-size:.83rem;line-height:1.8;color:rgba(255,255,255,.45);max-width:270px;margin-bottom:1.1rem}
 .foot-soc{display:flex;gap:.4rem}
 .foot-soc a{width:30px;height:30px;border-radius:7px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.5);display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;transition:all var(--t)}
@@ -823,11 +824,9 @@ body{padding-top:var(--header-h)}
 
 <!-- FOOTER -->
 <footer>
-  <!-- CH Logo 2 -->
-  <div class="foot-logo2" aria-hidden="true"><img src="assets/ch-logo-2.svg" alt=""></div>
   <div class="foot-top">
     <div class="foot-brand">
-      <a href="https://amitabhafoundation.my/" target="_blank" rel="noopener"><img src="assets/af-logo.png" alt="Amitabha Foundation Children Home"></a>
+      <h4 data-i18n="foot.children">Children Home</h4>
       <p data-i18n="foot.p">Amitabha Foundation Children Home. A 5-Star rated, ISO 9001:2015 certified Buddhist children home in Johor Bahru, caring for children since 2010.</p>
       <div class="foot-soc">
         <a href="https://www.facebook.com/share/17yLE4x4mP/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
@@ -846,20 +845,20 @@ body{padding-top:var(--header-h)}
       <a href="get-involved.html" data-i18n="nav.involved">Get Involved</a>
     </div>
     <div class="foot-col">
-      <h4><a href="https://amitabhafoundation.my/" target="_blank" rel="noopener" data-i18n="foot.c2">Amitabha Foundation</a></h4>
+      <h4 data-i18n="foot.c3">Contact</h4>
+      <a class="fci" href="tel:+6075353356"><i class="fa fa-phone"></i><span>+607-535 3356</span></a>
+      <a class="fci" href="#" data-wa="help" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i><span>016-9567861 <small>WhatsApp</small></span></a>
+      <a class="fci" href="tel:+6072132448"><i class="fa fa-headset"></i><span>+607-213 2448 <small data-i18n="foot.hotline">Amitabha Hotline</small></span></a>
+      <a class="fci" href="https://www.google.com/maps/place/115,+Jalan+Dato+Sulaiman,+Taman+Abad,+80250+Johor+Bahru,+Johor+Darul+Ta%27zim,+Malaysia/@1.4835556,103.7573321,16.6z/data=!4m6!3m5!1s0x31da6d372789beb3:0x56e9cb00896f4083!8m2!3d1.4840708!4d103.7570245!16s%2Fg%2F11rpl7wymg" target="_blank" rel="noopener"><i class="fa fa-location-dot"></i><span>115 &amp; 115A, Jalan Datuk Sulaiman, Taman Abad, 80250 Johor Bahru, Johor Darul Ta’zim</span></a>
+    </div>
+    <div class="foot-col">
+      <h4><a href="https://amitabhafoundation.my/" target="_blank" rel="noopener"><img src="assets/af-logo.png" alt="Amitabha Foundation"></a></h4>
       <a href="https://eldercare.amitabhafoundation.my/" target="_blank" rel="noopener" data-i18n="foot.elder">Elder Home</a>
       <a class="here" href="index.html" data-i18n="foot.children">Children Home</a>
       <a href="https://amitabhafoundation.my/dialysis-centre/" target="_blank" rel="noopener" data-i18n="foot.dialysis">Dialysis Centre</a>
       <a href="https://amitabhafoundation.my/amitabha-assistance/" target="_blank" rel="noopener" data-i18n="foot.assist">Amitabha Assistance</a>
       <a href="#" data-form="volunteer" target="_blank" rel="noopener" data-i18n="cta.volunteer">Volunteer</a>
       <a href="#" data-form="giveHope" target="_blank" rel="noopener" data-i18n="foot.givehope">Give Hope</a>
-    </div>
-    <div class="foot-col">
-      <h4 data-i18n="foot.c3">Contact</h4>
-      <a class="fci" href="tel:+6075353356"><i class="fa fa-phone"></i><span>+607-535 3356</span></a>
-      <a class="fci" href="#" data-wa="help" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i><span>016-9567861 <small>WhatsApp</small></span></a>
-      <a class="fci" href="tel:+6072132448"><i class="fa fa-headset"></i><span>+607-213 2448 <small data-i18n="foot.hotline">Amitabha Hotline</small></span></a>
-      <a class="fci" href="https://www.google.com/maps/place/115,+Jalan+Dato+Sulaiman,+Taman+Abad,+80250+Johor+Bahru,+Johor+Darul+Ta%27zim,+Malaysia/@1.4835556,103.7573321,16.6z/data=!4m6!3m5!1s0x31da6d372789beb3:0x56e9cb00896f4083!8m2!3d1.4840708!4d103.7570245!16s%2Fg%2F11rpl7wymg" target="_blank" rel="noopener"><i class="fa fa-location-dot"></i><span>115 &amp; 115A, Jalan Datuk Sulaiman, Taman Abad, 80250 Johor Bahru, Johor Darul Ta’zim</span></a>
     </div>
   </div>
   <div class="foot-bot">
