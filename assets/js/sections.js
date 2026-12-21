@@ -471,3 +471,96 @@
   new MutationObserver(relabel).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   if (window.fitBrandTag) window.fitBrandTag();             // the menu got a little wider: re-check it still fits
 })();
+
+/* Share individual profiles or the current public page from Follow us. */
+(() => {
+  const panel = document.querySelector('dialog#social');
+  if (!panel) return;
+  const style = document.createElement('style');
+  style.textContent = `
+    #social .share-row{position:relative;min-width:0}
+    #social .share-row .soc-card{height:100%;padding-right:64px;transform:none}
+    #social .share-trigger,#ch-share .share-action{display:flex;align-items:center;justify-content:center;gap:10px;background:#f2ebff;color:#6236a5;line-height:1.3;font-family:inherit;font-weight:700;font-size:16px;cursor:pointer;border:0;border-radius:24px;min-height:44px}
+    #social .share-row button{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:44px}
+    #social .share-trigger svg{width:21px;height:21px}
+    #social .share-page{margin:22px auto 0;padding:13px 24px;color:white;background:#683bb0}
+    #social .share-trigger:hover,#ch-share .share-action:hover{background:#522990;color:white}
+    #ch-share{position:fixed;inset:0;margin:auto;padding:24px;background:white;color:#201736;border:0;border-radius:24px;width:min(390px,92vw);max-height:88dvh;overflow:auto;text-align:center;box-sizing:border-box}
+    #ch-share::backdrop{background:#1f0e4266;backdrop-filter:blur(4px)}
+    #ch-share h3{font-size:22px;line-height:1.3;margin:0 0 18px}
+    #ch-share .share-action{width:100%;margin-top:10px;text-decoration:none}
+    #ch-share input{box-sizing:border-box;width:100%;padding:10px;border:1px solid #ddd2ee;border-radius:10px;font-size:16px}
+    #ch-share .share-cancel{background:transparent}
+    @media(max-width:410px){
+      #social .share-row .soc-card{gap:8px;padding-left:9px;padding-right:53px}
+      #social .share-row button{right:5px}
+      #social .share-row .soc-ic{width:42px;height:42px;font-size:22px}
+      #social .share-row .soc-xhs{font-size:13px}
+      #social .share-row .soc-txt b{font-size:17px}
+      #social .share-row .soc-txt small{font-size:15px}
+    }
+  `;
+  document.head.append(style);
+  const zh = () => document.documentElement.lang.startsWith('zh');
+  function options(title, url) {
+    const menu = document.createElement('dialog');
+    menu.id = 'ch-share';
+    menu.setAttribute('aria-labelledby','share-heading');
+    menu.innerHTML = '<h3 id="share-heading"></h3><input readonly><a class="share-action" target="_blank" rel="noopener noreferrer">WhatsApp</a><a class="share-action" target="_blank" rel="noopener noreferrer">Facebook</a><button type="button" class="share-action" aria-live="polite"></button><button type="button" class="share-action share-cancel"></button>';
+    menu.querySelector('h3').textContent = title;
+    const input = menu.querySelector('input');
+    input.value = url;
+    input.setAttribute('aria-label',zh()?'分享链接':'Share link');
+    const [wa,fb] = menu.querySelectorAll('a');
+    wa.href = 'https://wa.me/?text=' + encodeURIComponent(url);
+    fb.href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url);
+    const [copy,cancel] = menu.querySelectorAll('button');
+    copy.textContent = zh()?'复制链接':'Copy link';
+    copy.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(url);
+        copy.textContent = zh()?'链接已复制':'Link copied';
+      } catch {
+        input.focus(); input.select();
+        copy.textContent = zh()?'请手动复制上方链接':'Select and copy the link above';
+      }
+    };
+    cancel.textContent = zh()?'关闭':'Close';
+    cancel.onclick = () => menu.close();
+    menu.onclose = () => menu.remove();
+    document.body.append(menu);
+    menu.showModal();
+  }
+  function trigger(link) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'share-trigger' + (link?'':' share-page');
+    button.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="18" cy="5" r="4"/><circle cx="6" cy="12" r="4"/><circle cx="18" cy="19" r="4"/><path d="M6 12 18 5M6 12l12 7" stroke="currentColor" stroke-width="2.4"/></svg>';
+    const label = document.createTextNode('');
+    button.append(label);
+    function translate() {
+      const title = link ? (zh()?'分享':'Share ') + link.querySelector('b').textContent + (zh()?'主页':' profile') : (zh()?'分享此页面':'Share this page');
+      button.title = title;
+      button.setAttribute('aria-label',title);
+      if (!link) label.data = title;
+    }
+    translate();
+    new MutationObserver(translate).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+    button.onclick = async () => {
+      const url = link ? link.href : location.origin + location.pathname;
+      if (navigator.share) {
+        try { await navigator.share({title:link?'Amitabha Foundation · '+link.querySelector('b').textContent:document.title,url}); return; }
+        catch (err) { if (err.name === 'AbortError') return; }
+      }
+      options(button.title,url);
+    };
+    return button;
+  }
+  panel.querySelectorAll('a.soc-card').forEach(link => {
+    const row = document.createElement('div');
+    row.className = 'share-row';
+    link.replaceWith(row);
+    row.append(link, trigger(link));
+  });
+  panel.append(trigger(null));
+})();
