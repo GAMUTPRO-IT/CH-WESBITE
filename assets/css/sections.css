@@ -147,3 +147,11 @@ body.menu-open .float-bar{opacity:0;visibility:hidden;pointer-events:none}
   [data-snap]>.wrap,.snap-fill>.wrap{width:100%}
   .map-shield{display:flex}
 }
+
+/* Keep the Foundation mark legible on the dark footer. */
+footer .foot-col h4 img {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  filter: brightness(0) invert(1);
+}
