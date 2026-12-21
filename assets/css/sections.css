@@ -66,7 +66,7 @@
 body.menu-open .float-bar{opacity:0;visibility:hidden;pointer-events:none}
 
 /* Contact shortcuts on the lower left. */
-.float-bar{left:1.5rem;right:auto;bottom:1.5rem;transform:none;flex-direction:column;align-items:center;gap:.75rem;filter:none;pointer-events:none}
+.float-bar{right:1.5rem;left:auto;bottom:1.5rem;transform:none;flex-direction:column;align-items:center;gap:.75rem;filter:none;pointer-events:none}
 .float-bar .fb-toggle{pointer-events:auto}
 .float-bar>a{display:grid;place-items:center;position:relative;width:52px;height:52px;padding:0;border-radius:50%;color:white;font-size:1.3rem;animation:none;
   opacity:0;visibility:hidden;pointer-events:none;transform:translateY(16px) scale(.5);transition:opacity .2s ease,transform .25s ease,visibility .2s}
@@ -75,9 +75,9 @@ body.menu-open .float-bar{opacity:0;visibility:hidden;pointer-events:none}
 .float-bar .float-enquiry{background:#176bc0;box-shadow:0 6px 20px #176bc044}
 .float-bar.fb-open>a{opacity:1;visibility:visible;pointer-events:auto;transform:none}
 .float-bar.fb-open>a:hover{transform:scale(1.08)}
-.float-bar .fl-label,.fb-toggle .fb-tip{display:block;position:absolute;left:calc(100% + .8rem);top:50%;padding:.45rem .85rem;border-radius:9px;background:var(--navy-900);color:#fff;font-size:.82rem;font-weight:600;font-style:normal;letter-spacing:0;line-height:1.2;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.2);
+.float-bar .fl-label,.fb-toggle .fb-tip{display:block;position:absolute;right:calc(100% + .8rem);top:50%;padding:.45rem .85rem;border-radius:9px;background:var(--navy-900);color:#fff;font-size:.82rem;font-weight:600;font-style:normal;letter-spacing:0;line-height:1.2;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.2);
   opacity:0;pointer-events:none;transform:translate(6px,-50%);transition:opacity .18s ease,transform .18s ease}
-.float-bar .fl-label::after,.fb-toggle .fb-tip::after{content:"";position:absolute;right:100%;top:50%;transform:translateY(-50%);border:6px solid transparent;border-right-color:var(--navy-900)}
+.float-bar .fl-label::after,.fb-toggle .fb-tip::after{content:"";position:absolute;left:100%;top:50%;transform:translateY(-50%);border:6px solid transparent;border-left-color:var(--navy-900)}
 .float-bar a:hover .fl-label,.float-bar a:focus-visible .fl-label,.fb-toggle:hover .fb-tip,.fb-toggle:focus-visible .fb-tip{opacity:1;transform:translate(0,-50%)}
 .float-bar.fb-open .fb-toggle .fb-tip{display:none}
 /* the bubble itself */
@@ -94,7 +94,7 @@ body.menu-open .float-bar{opacity:0;visibility:hidden;pointer-events:none}
 @media(max-height:390px){.float-bar{bottom:6px;gap:4px}.float-bar>a,.float-bar .fb-toggle{width:44px;height:44px}}
 @media(hover:none){.float-bar.fb-open .fl-label{opacity:1;transform:translate(0,-50%)}}   /* touch screens can't point, so show the names */
 @media(max-width:900px){
-  .float-bar{left:1rem;bottom:1rem;gap:.6rem}
+  .float-bar{right:1rem;bottom:1rem;gap:.6rem}
   .float-bar>a{width:48px;height:48px;font-size:1.2rem}
   .fb-toggle{width:56px;height:56px;font-size:1.35rem}
 }
@@ -154,4 +154,17 @@ footer .foot-col h4 img {
   padding: 0;
   border-radius: 0;
   filter: brightness(0) invert(1);
+}
+
+footer .foot-soc a{width:40px;height:40px;font-size:19px;color:white;border:0}
+footer .foot-soc a[aria-label="Facebook"]{background:#1877f2}
+footer .foot-soc a[aria-label="Instagram"]{background:radial-gradient(circle at 26% 105%,#ffdc80,#f77737 28%,#e1306c 52%,#833ab4 78%,#405de6)}
+footer .foot-soc a[aria-label="YouTube"]{background:#f00}
+footer .foot-soc a.soc-text{background:#ff2442;width:auto}
+footer .foot-soc a:hover{filter:brightness(1.12)}
+#hdr .hdr-r .btn-volunteer{background:var(--sun);color:var(--navy-900);border:none}
+#hdr .mob-menu .mob-volunteer{color:var(--leaf-700);font-weight:700}
+#hdr .hdr-r .btn-donate span{display:inline}
+@media(min-width:1181px) and (max-width:1650px){
+  #hdr .hdr-r .btn{padding:.7rem .85rem;font-size:16px}
 }
