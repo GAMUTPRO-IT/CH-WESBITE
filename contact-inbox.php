@@ -66,7 +66,7 @@ foreach (['name'=>160,'email'=>254,'phone'=>45,'enquiry_type'=>48,'reply_method'
     $fields[$key] = trim($v);
 }
 if (!filter_var($fields['email'], FILTER_VALIDATE_EMAIL) || $fields['consent'] !== 'Yes'
-    || !in_array($fields['enquiry_type'], ['Sponsor a child','Volunteer','Partner with us','Seek help','General question'], true)
+    || !in_array($fields['enquiry_type'], ['Sponsor a child','Volunteer','Partner with us','Seek help','General question','Give Hope','Schedule a visit'], true)
     || !in_array($fields['reply_method'], ['Email','Phone','WhatsApp'], true)
     || ($fields['reply_method'] !== 'Email' && !$fields['phone'])) finish(422);
 // Keep only short-lived, network hashes for throttling and retry protection.
