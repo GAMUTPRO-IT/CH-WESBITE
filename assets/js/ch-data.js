@@ -68,7 +68,7 @@
       document.getElementById('pgRText').innerHTML = paras(pick(p, 'body')) || paras(pick(p, 'summary'));
       document.getElementById('pgDonate').href = donateUrl(p);
       const corp = document.getElementById('pgCorp');
-      corp.hidden = !form; if (form) corp.querySelector('a').href = form;
+      corp.hidden = !form; if (form) corp.querySelector('a').href = 'get-involved.html?topic=csr#contact';
     }
 
     function open(i, from) {
