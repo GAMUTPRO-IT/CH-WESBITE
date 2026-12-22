@@ -860,17 +860,27 @@ h2.section-h{font-size:clamp(28px,3vw,42px);line-height:1.16}
 #credentials .cred-certs{display:flex;flex-direction:column;gap:0;text-align:center}
 #credentials .cert-seal{order:-1;margin:10px auto}
 #credentials .cert-list{--card:min(384px,calc(50% - 11px));max-width:1192px;align-items:flex-start}
-#credentials .cert-list .cert{position:relative;inset:auto;width:auto;transform:none;animation:none}
+#credentials .cert-list .cert{position:relative;inset:auto;width:var(--card);transform:none;animation:none}
 #credentials .cred-ready{scrollbar-width:none}
 .cred-ready::-webkit-scrollbar{display:none}
 #credentials .cred-grid{width:100%;min-width:0}
 .cred-stage{position:relative;width:100%;min-width:0}
-#credentials .cred-track>:first-child{margin-inline-start:calc((100% - var(--card))/2)}
-#credentials .cred-track>:last-child{margin-inline-end:calc((100% - var(--card))/2)}
+#credentials .cred-ready{display:grid;grid-template-columns:100%;overflow:clip;touch-action:pan-y pinch-zoom}
+#credentials .cred-ready>*{grid-area:1/1;justify-self:center;width:var(--card);visibility:hidden}
+#credentials .cred-ready>.current{visibility:visible;z-index:1}
+#credentials .cred-ready>.left,#credentials .cred-ready>.right{visibility:visible;translate:calc(100% + 22px) 0}
+#credentials .cred-ready>.left{translate:calc(-100% - 22px) 0}
+.cred-controls>button{z-index:2}
+@media(max-width:760px){
+  #credentials .cred-ready{overflow:visible}
+  #credentials .cred-ready>.right{translate:90% 0}
+  #credentials .cred-ready>.left{translate:-90% 0}
+}
 .cred-ready>:not(.current){scale:.8;opacity:.42;filter:blur(3px);cursor:pointer}
 .cred-ready>:not(.current)>*{pointer-events:none}
 @media(prefers-reduced-motion:no-preference){
-  #credentials .cred-ready>*{transition:scale .3s,opacity .3s,filter .3s}
+  #credentials .cred-ready>.current{animation:credEnter .32s ease-out}
+  @keyframes credEnter{from{translate:var(--from,0) 0;opacity:.55;filter:blur(2px)}}
 }
 .cred-controls{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:18px}
 .cred-controls[hidden]{display:none}
@@ -1649,6 +1659,8 @@ document.querySelectorAll('#credentials .cred-track').forEach(track => {
   track.before(stage);
   stage.append(track, controls);
   const [prev, dots, next] = controls.children;
+  let pos = 0, copy, start;
+  const items = () => Array.from(track.children).filter(card => card !== copy);
   const cert = track.classList.contains('cert-list');
   function sync() {
     const zh = document.documentElement.lang === 'zh';
@@ -1656,7 +1668,21 @@ document.querySelectorAll('#credentials .cred-track').forEach(track => {
     track.setAttribute('aria-label', label);
     prev.setAttribute('aria-label', (zh ? '上一项' : 'Previous ') + label);
     next.setAttribute('aria-label', (zh ? '下一项' : 'Next ') + label);
-    const n = track.childElementCount;
+    const cards = items(), n = cards.length;
+    pos = n ? pos % n : 0;
+    if (copy && (n !== 2 || copy.source !== cards[1-pos])) {
+      copy.remove();
+      copy = null;
+    }
+    if (n === 2 && !copy) {
+      copy = cards[1-pos].cloneNode(true);
+      copy.source = cards[1-pos];
+      copy.classList.remove('current','right');
+      copy.classList.add('left');
+      copy.setAttribute('aria-hidden','true');
+      copy.querySelectorAll('button').forEach(b => b.tabIndex = -1);
+      track.append(copy);
+    }
     controls.hidden = n < 2;
     track.tabIndex = n > 1 ? 0 : -1;
     if (dots.childElementCount !== n) {
@@ -1669,32 +1695,44 @@ document.querySelectorAll('#credentials .cred-track').forEach(track => {
       }
     }
     if (!n) return;
-    const pos = Math.max(0, Math.min(n - 1, Math.round(track.scrollLeft / step())));
-    prev.disabled = pos === 0;
-    next.disabled = pos === n - 1;
-    Array.from(track.children).forEach((card,i) => {
+    cards.forEach((card,i) => {
       card.classList.toggle('current', i === pos);
+      card.classList.toggle('left', n > 2 && i === (pos+n-1)%n);
+      card.classList.toggle('right', n > 1 && i === (pos+1)%n);
+      card.setAttribute('aria-hidden', String(i !== pos));
+      card.querySelectorAll('button').forEach(b => b.tabIndex = i === pos ? 0 : -1);
       const dot = dots.children[i];
       dot.setAttribute('aria-label', label + ' ' + (i+1) + ' / ' + n);
       dot.setAttribute('aria-current', String(i === pos));
     });
   }
-  function step() {
-    return parseFloat(getComputedStyle(track.firstElementChild).width) + parseFloat(getComputedStyle(track).gap);
-  }
   function show(i) {
-    track.scrollTo({left:i * step(), behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+    const n = items().length;
+    if (!n) return;
+    track.style.setProperty('--from', i < pos ? '-35%' : '35%');
+    pos = (i+n)%n;
+    sync();
   }
-  function move(dir) {
-    if (track.childElementCount) show(Math.round(track.scrollLeft / step()) + dir);
-  }
+  function move(dir) { show(pos+dir); }
   track.addEventListener('click', e => {
     const card = e.target.closest('.ms,.cert');
     if (card && !card.classList.contains('current')) {
       e.stopPropagation();
-      show(Array.from(track.children).indexOf(card));
+      move(card.classList.contains('left') ? -1 : 1);
     }
   }, true);
+  track.addEventListener('touchstart', e => {
+    start = e.touches.length === 1 ? e.touches[0] : null;
+  }, {passive:true});
+  track.addEventListener('touchend', e => {
+    if (!start) return;
+    const end = e.changedTouches[0], dx = end.clientX - start.clientX;
+    if (Math.abs(dx) > Math.max(36, Math.abs(end.clientY - start.clientY))) {
+      if (e.cancelable) e.preventDefault();
+      move(dx < 0 ? 1 : -1);
+    }
+    start = null;
+  }, {passive:false});
   prev.onclick = () => move(-1);
   next.onclick = () => move(1);
   track.addEventListener('keydown', e => {
@@ -1702,9 +1740,6 @@ document.querySelectorAll('#credentials .cred-track').forEach(track => {
     e.preventDefault();
     move(e.key === 'ArrowRight' ? 1 : -1);
   });
-  track.addEventListener('scroll', sync, {passive:true});
-  window.addEventListener('resize', sync);
-  new ResizeObserver(sync).observe(track);
   new MutationObserver(sync).observe(track, {childList:true});
   new MutationObserver(sync).observe(document.documentElement, {attributeFilter:['lang']});
   track.classList.add('cred-ready');
