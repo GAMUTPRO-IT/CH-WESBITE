@@ -296,8 +296,117 @@ body:has(#vApp:not([hidden])) .top .t{border:0;padding:0;font:700 16px var(--dis
 @media(max-width:900px),(min-width:1051px) and (max-width:1150px){.db-grid{grid-template-columns:minmax(0,1fr)}.db-cards{grid-template-columns:1fr 1fr}.metric:first-child{grid-column:1/-1}.metric strong{font-size:36px}}
 @media(max-width:650px){#vApp .tabs{flex-wrap:nowrap;overflow:auto}#vApp .tab{white-space:nowrap}.bar span{max-width:32px;white-space:normal;line-height:1.3}.db-table thead{display:none}.db-table tr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:8px 0;border-bottom:1px solid #eee}.db-table td{border:0;padding:4px 0}.db-table td:nth-child(even){text-align:right}.db-table td:nth-child(2){grid-area:2/1;text-align:left}.db-table td:nth-child(3){grid-area:2/2;text-align:right}.metric em{float:none;display:block;width:fit-content;margin-bottom:10px}.metric:first-child>div{font-size:16px}.metric footer span:last-child{margin:0}.db-cards,.db-grid{gap:12px}.metric{padding:14px}.top .t{display:none}.db-grid h3{font-size:16px}.db-grid h3 button{font-size:13px}}
 </style>
+<style>
+/* Children Home sign-in */
+.ch-sky{display:none;position:fixed;inset:0;overflow:hidden;pointer-events:none;background:linear-gradient(#b9dffb,#e1f3ff 58%,#fff1dc 89%)}
+body:has(#vLogin:not([hidden])) .ch-sky{display:block}
+.ch-sky>*{position:absolute}
+.ch-sun{width:clamp(90px,11vw,190px);aspect-ratio:1;right:11%;top:8%;border-radius:50%;background:linear-gradient(#ffe58a,#ffc354);box-shadow:0 0 0 18px #ffec9d40,0 0 0 38px #fff0ba36,0 0 80px #ffedb7}
+.ch-air{width:100%;height:69%;top:0}
+.ch-kite{width:23%;height:60%;left:6%;top:24%;overflow:visible}
+.ch-hills{bottom:0;width:100%;height:38%}
+.ch-cottage{bottom:7%;width:min(33vw,64vh);right:0}
+.ch-meadow{bottom:0;width:100%;height:17%}
+@media(prefers-reduced-motion:no-preference){
+  .ch-fly{transform-origin:150px 130px;animation:ch-float 8s ease-in-out infinite}
+  .ch-drift{animation:ch-drift 24s ease-in-out infinite alternate}
+  .ch-drift:nth-child(even){animation-duration:34s;animation-delay:-18s}
+  .ch-birds{animation:ch-drift 16s ease-in-out infinite alternate-reverse}
+  .ch-sun{animation:ch-glow 7s ease-in-out infinite alternate}
+}
+@keyframes ch-float{0%,100%{transform:translate(-9px,8px) rotate(-4deg)}45%{transform:translate(16px,-19px) rotate(5deg)}75%{transform:translate(8px,-6px) rotate(-1deg)}}
+@keyframes ch-drift{from{translate:-28px 0}to{translate:48px -6px}}
+@keyframes ch-glow{to{transform:scale(1.055)}}
+body:has(#vLogin:not([hidden])) .top{background:none;position:absolute;top:0;left:0;padding:clamp(18px,3vw,44px);border:0;box-shadow:none}
+body:has(#vLogin:not([hidden])) .top .t{color:#382461;font-weight:750}
+body:has(#vLogin:not([hidden])) main{position:relative;display:grid;place-items:center;min-height:100svh;padding:100px 16px 64px}
+#vLogin{width:min(100%,500px);max-width:none;margin:0;background:white;border:none;border-radius:30px;padding:clamp(25px,3vw,44px);box-shadow:0 20px 60px #4134661a;color:#241d39}
+#vLogin h1{font:700 clamp(30px,3vw,40px)/1.15 var(--display);letter-spacing:-.045em;margin:0 0 10px}
+#vLogin .sub,#vLogin .help{font-size:17px;line-height:1.5;color:#534c65;margin:0 0 23px}
+#vLogin .field{margin:0 0 18px}
+#vLogin label{font-size:16px;font-weight:700;color:#251e38;display:block;margin-bottom:6px}
+#vLogin input{width:100%;padding:13px 16px;font-size:17px;background:white;border:1px solid #c8c2d4;border-radius:14px;min-height:54px}
+#vLogin input:focus{outline:3px solid #e7dbfd;border-color:#663ea3}
+#vLogin .ch-secret{position:relative}
+#vLogin #lPass{padding-right:80px}
+#chReveal{position:absolute;right:5px;top:50%;transform:translateY(-50%);font-size:16px;font-weight:700;background:transparent;border:0;color:#5a3298;padding:10px;cursor:pointer}
+#vLogin .err:empty{display:none}
+#vLogin .err{margin-bottom:12px;font-size:16px}
+#vLogin #lBtn{width:100%;display:flex;align-items:center;justify-content:center;background:#5e349e;border-radius:60px;min-height:56px;font-size:18px;font-weight:700;color:white;border:0;box-shadow:none}
+#vLogin #lBtn:hover{background:#492581}
+#vLogin .help{margin:20px 0 14px;font-size:16px}
+#vLogin a{color:#583091;font-weight:700;text-decoration:none;font-size:16px}
+#vLogin a:hover{text-decoration:underline}
+@media(max-width:900px){.ch-kite{left:0;width:20%}.ch-cottage{right:-4%}}
+@media(max-width:710px){
+  body:has(#vLogin:not([hidden])) .top{gap:10px;padding:18px 16px}
+  body:has(#vLogin:not([hidden])) .top img{height:clamp(26px,7vw,36px)}
+  body:has(#vLogin:not([hidden])) .top .t{display:block;font-size:15px;line-height:1.15;padding-left:10px}
+  body:has(#vLogin:not([hidden])) main{padding:90px 16px 122px}
+  #vLogin{border-radius:23px;padding:24px 21px}
+  .ch-air{height:21%;top:5%}.ch-hills{height:20%}.ch-sun{width:57px;top:9%;right:7%}.ch-cottage{width:45%;right:0;bottom:2%}.ch-meadow{height:8%}.ch-kite{top:auto;bottom:-28px;height:170px;width:27%;left:5%}
+}
+@media(max-height:660px){body:has(#vLogin:not([hidden])) main{padding-block:88px 30px}#vLogin{padding-block:24px}}
+</style>
 </head>
 <body>
+<!-- Decorative landscape for the signed-out view only. -->
+<div class="ch-sky" aria-hidden="true">
+  <svg width="0" height="0"><defs>
+    <g id="ch-cloud" fill="white"><path d="M25 62C-8 62-5 24 26 26C33-5 80-9 90 23C110 12 129 27 129 37C161 32 165 62 142 62Z"/></g>
+    <g id="ch-tree"><path fill="#584185" d="M-4 0L-2-79H3L5 0Z"/><path fill="currentColor" d="M0-22C-55-22-21-121 0-121S54-22 0-22Z"/><path stroke="#fff" stroke-opacity=".35" stroke-width="3" fill="none" stroke-linecap="round" d="M0-20V-96M0-66L13-80M0-46L-15-61"/></g>
+    <g id="ch-bird"><path d="M0 0Q9 -1 15 8Q19 -2 31 -5" stroke="#635992" stroke-width="3.5" fill="none" stroke-linecap="round"/></g>
+    <g id="ch-window"><rect width="35" height="42" rx="5" fill="#fffdf1" x="-4" y="-4"/><rect width="27" height="34" rx="2" fill="#ffbd57"/><path stroke="#fff8da" stroke-width="3" d="M0 15H27M13 0V34"/></g>
+    <g id="ch-flower"><path stroke="#50408a" d="M0 2V24" stroke-width="2"/><path fill="currentColor" d="M0-4C-8-17-13 0-5 0C-17 8 0 13 0 5C7 17 14 1 5 0C17-8 0-14 0-4"/><circle r="3.5" fill="#ffbd4d"/></g>
+  </defs></svg>
+  <div class="ch-sun"></div>
+  <svg class="ch-air" viewBox="0 0 1500 550" preserveAspectRatio="none">
+    <use href="#ch-cloud" class="ch-drift" transform="translate(95 146) scale(1.24)" opacity=".87"/>
+    <use href="#ch-cloud" class="ch-drift" transform="translate(330 60) scale(.65)" opacity=".72"/>
+    <use href="#ch-cloud" class="ch-drift" transform="translate(1100 180) scale(1.35)" opacity=".91"/>
+    <use href="#ch-cloud" class="ch-drift" transform="translate(1390 310) scale(.74)" opacity=".72"/>
+    <g class="ch-birds"><use href="#ch-bird" x="1080" y="116"/><use href="#ch-bird" x="1122" y="94"/><use href="#ch-bird" x="1143" y="128"/></g>
+  </svg>
+  <svg class="ch-kite" viewBox="0 0 300 460">
+    <g class="ch-fly">
+      <path fill="none" stroke="#fff" stroke-width="3" d="M161 184C240 260 48 259 103 342Q136 394 31 452"/>
+      <path fill="#f6a536" d="M159 241l-19-4 8 20 11-16 18 5-9-20Z M97 314l-18-12 1 24 17-12 17 11-1-22Z"/>
+      <path fill="#e75367" d="M95 397l-21-5 8 22 13-17 17 5-9-20Z"/>
+      <g transform="rotate(-13 155 109)">
+        <path fill="#f14e65" d="M155 14L219 92 144 185 87 92Z"/>
+        <path fill="#ff8676" d="M87 92L155 14 150 92Z"/><path fill="#c82d57" d="M150 92H219L144 185Z"/>
+        <path fill="none" stroke="#fff3cf" stroke-width="3" d="M155 14L144 185M87 92H219"/>
+      </g>
+    </g>
+  </svg>
+  <svg class="ch-hills" viewBox="0 0 1500 340" preserveAspectRatio="none">
+    <path fill="#c6b3ef" d="M0 162Q218 2 478 105T932 141T1500 43V340H0Z"/>
+    <path fill="#a88bdf" d="M0 138Q208 104 484 192T1035 178T1500 111V340H0Z"/>
+  </svg>
+  <svg class="ch-cottage" viewBox="0 0 480 350">
+    <use href="#ch-tree" transform="translate(389 270) scale(1.67)" color="#438f91"/>
+    <use href="#ch-tree" transform="translate(433 284) scale(.97)" color="#63b5a0"/>
+    <use href="#ch-tree" transform="translate(114 291) scale(1.22)" color="#598b9d"/>
+    <path fill="#fff4cc" d="M147 169L231 98 313 168V289H147Z"/>
+    <path fill="#f2c38d" d="M313 170H370V289H313Z"/>
+    <path fill="#b55057" d="M320 138V85H342V143Z"/><rect x="315" y="81" width="32" height="10" rx="2" fill="#9b4356"/>
+    <path fill="#c93858" d="M231 89H320L389 180H308Z"/>
+    <path fill="#ffdcad" d="M146 180L231 104 313 179V196L231 127 146 197Z"/>
+    <path d="M131 181L231 89 324 181" fill="none" stroke="#ec5261" stroke-width="17" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="230" cy="154" r="16" fill="#ffb24a" stroke="#fff" stroke-width="6"/>
+    <path fill="#614197" d="M207 294V233a23 23 0 0 1 46 0V294Z"/><circle cx="244" cy="247" r="3" fill="#ffd36a"/>
+    <use href="#ch-window" x="164" y="211"/><use href="#ch-window" x="269" y="211"/><use href="#ch-window" x="329" y="211"/>
+    <path fill="#8061bf" d="M0 350Q200 211 480 302V350Z"/>
+    <path fill="#f8d3bb" d="M216 266Q267 288 197 304L125 350H248Q337 292 245 264Z"/>
+    <g fill="#437b86"><circle cx="137" cy="273" r="24"/><circle cx="161" cy="268" r="16"/><circle cx="366" cy="275" r="26"/><circle cx="397" cy="276" r="18"/></g>
+  </svg>
+  <svg class="ch-meadow" viewBox="0 0 1500 170" preserveAspectRatio="none">
+    <path fill="#8565c6" d="M0 35Q190-27 540 50T1100 77T1500 31V170H0Z"/>
+    <path fill="#7052b1" d="M0 90Q258 5 634 84T1500 72V170H0Z"/>
+    <g color="#fff4d5"><use href="#ch-flower" x="50" y="68"/><use href="#ch-flower" x="151" y="48"/><use href="#ch-flower" x="204" y="56"/><use href="#ch-flower" x="1357" y="72"/><use href="#ch-flower" x="1450" y="47"/></g>
+    <g color="#ffabb7"><use href="#ch-flower" x="108" y="62"/><use href="#ch-flower" x="261" y="41"/><use href="#ch-flower" x="1390" y="61"/></g>
+  </svg>
+</div>
 
 <header class="top">
   <img src="assets/af-logo.png" alt="Amitabha Foundation">
@@ -320,17 +429,32 @@ body:has(#vApp:not([hidden])) .top .t{border:0;padding:0;font:700 16px var(--dis
 
   <!-- Sign in -->
   <section class="card narrow" id="vLogin" hidden>
-    <h1>Staff sign in</h1>
-    <p class="sub" style="margin-bottom:1.2rem">For the Children Home team only.</p>
+    <h1 id="chGreeting">Welcome back</h1>
+    <p class="sub">Sign in to Children Home Admin. For staff only.</p>
     <form id="loginForm" novalidate>
-      <div class="field"><label for="lEmail">Email</label><input id="lEmail" type="email" autocomplete="username" required></div>
-      <div class="field"><label for="lPass">Password</label><input id="lPass" type="password" autocomplete="current-password" required></div>
+      <div class="field"><label for="lEmail">Email</label><input id="lEmail" type="email" autocomplete="username" placeholder="name@example.org" required></div>
+      <div class="field"><label for="lPass">Password</label><div class="ch-secret"><input id="lPass" type="password" autocomplete="current-password" placeholder="Your password" required><button type="button" id="chReveal" aria-controls="lPass" aria-label="Show password">Show</button></div></div>
       <p class="err" id="lErr" role="alert"></p>
-      <button class="btn btn-p" type="submit" id="lBtn" style="width:100%"><i class="fa fa-lock"></i> Sign in</button>
+      <button class="btn btn-p" type="submit" id="lBtn">Sign in</button>
     </form>
-    <p class="help" style="margin-top:1rem">Forgot your password? Ask an Admin to set a new one for you (Users → New password).</p>
-    <p style="margin-top:1rem"><a href="index.html" style="font-size:.86rem;font-weight:600;text-decoration:none"><i class="fa fa-arrow-left"></i> Back to the website</a></p>
+    <p class="help">Forgot your password? Ask an admin to reset it.</p>
+    <a href="index.html">Back to the website</a>
   </section>
+  <script>
+  (() => {
+    const field = document.getElementById('lPass');
+    const reveal = document.getElementById('chReveal');
+    function setVisible(visible) {
+      field.type = visible ? 'text' : 'password';
+      reveal.textContent = visible ? 'Hide' : 'Show';
+      reveal.setAttribute('aria-label', reveal.textContent + ' password');
+    }
+    reveal.addEventListener('click', () => setVisible(field.type === 'password'));
+    field.form.addEventListener('submit', () => setVisible(false));
+    const hour = Number(new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Kuala_Lumpur', hour:'2-digit',hourCycle:'h23'}).format());
+    document.getElementById('chGreeting').textContent = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+  })();
+  </script>
 
   <!-- Signed in, but not on the admin list -->
   <section class="card narrow" id="vDenied" hidden>
