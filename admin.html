@@ -348,7 +348,81 @@ body:has(#vLogin:not([hidden])) main{position:relative;display:grid;place-items:
 }
 @media(max-height:660px){body:has(#vLogin:not([hidden])) main{padding-block:88px 30px}#vLogin{padding-block:24px}}
 </style>
-</head>
+<style>
+body:has(#vApp:not([hidden])){background:#f3f0fa;color:#211936;--purple:#5a309d;--ink:#211936;--ink-2:#5a536e;--ink-3:#6a6178;--line:#e9e4f0}
+body:has(#vApp:not([hidden])) main{max-width:1570px;padding:30px clamp(16px,2.35vw,44px)}
+#vApp .sec-head h2{font-size:clamp(32px,3vw,46px);letter-spacing:-.045em;line-height:1.12}
+#vApp .sec-head small,#arScope{font-size:16px;color:#655c74}
+#vApp .tabs{background:#2c1956;border:0;border-radius:16px;gap:6px;padding:8px;display:flex;overflow:auto}
+#vApp .tabs .tab{display:flex;align-items:center;font-size:16px;font-weight:650;text-align:left;gap:12px;color:#e7ddf8;border:0;background:none;padding:13px;border-radius:14px;white-space:nowrap}
+#vApp .tabs .tab:hover{background:#452a79}
+#vApp .tabs .tab.on{background:white;color:#382168}
+#vApp .tabs .tab i{color:inherit;width:19px;text-align:center}
+#unread:not(:empty){margin-left:auto;background:#ffd285;color:#312052;padding:3px 7px;border-radius:20px}
+#vApp .card,#vApp .metric{border-radius:24px;box-shadow:none;padding:clamp(18px,1.65vw,32px);border:1px solid var(--line);min-width:0}
+#vApp .metric:first-child{background:#59329e;padding:clamp(18px,1.8vw,36px)}
+#vApp .metric{font-size:17px;min-height:215px;position:relative;overflow:hidden}
+#vApp .metric strong{font-size:clamp(50px,5.1vw,86px);letter-spacing:-.045em;line-height:1.23}
+#vApp .metric:first-child>div{display:flex;gap:12px;align-items:center;max-width:69%;font-size:clamp(17px,1.43vw,24px);line-height:1.16;margin:26px 0 10px}
+#vApp .metric:first-child>span{font-size:16px;letter-spacing:0}
+.metric .cottage{position:absolute;width:31%;height:auto;right:6%;bottom:65px;pointer-events:none}
+#vApp .metric .track{position:relative;height:13px;z-index:1}
+.metric small{margin-top:auto;font-size:15px}
+.mring{position:absolute;right:10%;top:38%;border-radius:50%;width:29%;aspect-ratio:1;background:conic-gradient(var(--shade) var(--pct),#eee9f6 0);display:grid;place-items:center}
+.mring i{background:white;border-radius:50%;width:76%;height:76%;display:grid;place-items:center;color:var(--shade);font-size:21px}
+#vApp .metric footer{display:flex;gap:10px;flex-wrap:wrap;font-size:14px}
+#vApp .card h3{font-size:20px;letter-spacing:-.025em;margin-bottom:16px}
+#vApp .db-table th{background:#f6f4fa;font-size:14px}
+#vApp .db-table td{font-size:15px}
+#vApp .person{font-weight:700;color:#211936}
+#vApp .formBar{font-size:16px;margin:18px 0}
+#vApp .formBar:nth-child(2) i{background:#eaaa3a}#vApp .formBar:nth-child(3) i{background:#299c74}
+#vApp .track{height:11px}
+#dbRefresh,#arRefresh,.exports button,.toolsA select{background:#fff;border:1px solid #e2ddea;border-radius:30px;padding:10px 17px;font-weight:650;font-size:15px;color:#302246;cursor:pointer}
+.toolsA,.exports,.toolsA label{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.toolsA{margin:22px 0}.toolsA label{font-weight:600}.toolsA select{width:auto}
+.toolsA .exports{margin-left:auto}.exports i{margin-right:5px}
+#shareA,#copyA{background:#59329e;color:white}.exports button:hover{box-shadow:0 0 0 2px #b9a1e6}
+#shareBox{width:min(500px,94vw);padding:26px;border-radius:24px;border:0;margin:auto}#summaryA{width:100%;margin:16px 0}
+#kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:16px 0 20px}
+#kpis .card{font-size:16px;font-weight:600}
+#kpis i{color:#6940b1;margin-right:9px}
+#kpis strong{display:block;font-size:clamp(23px,2vw,38px);letter-spacing:-.035em;margin-top:10px}
+#kpis .card:first-child{background:#59329e;color:white}#kpis .card:first-child i{color:#ffda90}
+.leg{color:#574e68}.leg b{color:#6133a8}.leg b+b{color:#00856f}
+#plot svg{width:100%;margin-top:20px;overflow:visible;fill:#554975;font-size:14px}
+#ranking>div{margin-bottom:11px;font-size:15px;font-weight:600}#ranking i{background:#764cc2;border-radius:10px}
+#ranking>div:nth-child(even) i{background:#218c73}
+#reportA table{width:100%;border-collapse:collapse}
+#reportA :is(th,td){font-size:15px;padding:11px 12px;text-align:right;white-space:nowrap;border-bottom:1px solid #eee}
+#reportA :is(th,td):first-child{text-align:left;font-weight:700}
+#reportA th{background:#f5f2fb;text-transform:none;letter-spacing:0}
+#reportA :is(.breakdown,details){margin-top:20px}
+#reportA summary{cursor:pointer;font-weight:700}
+#reportA .help{font-size:15px;margin-top:15px}
+@media(min-width:1051px){
+body:has(#vApp:not([hidden])) .top{background:#2c1956;color:white;border:0;padding:20px 16px}
+body:has(#vApp:not([hidden])) .top img{height:64px;max-width:100%;object-fit:contain;background:white;padding:9px 16px;border-radius:15px}
+body:has(#vApp:not([hidden])) .top .t{color:white;margin-left:6px}
+#vApp .tabs{inset:137px auto 90px 10px;width:225px;padding:0 3px;border-radius:0}
+#whoEmail,#whoRole,#signOut{color:white;background:transparent}#whoEmail{color:#dfd4f4}
+}
+@media(max-width:1050px){#vApp .tabs{flex-wrap:nowrap}#vApp .tab{flex:none}.toolsA .exports{margin-left:0}}
+@media(max-width:950px){#kpis{grid-template-columns:1fr 1fr}#reportA .db-grid{grid-template-columns:1fr}}
+@media(max-width:680px){#vApp .metric{min-height:145px;font-size:15px;padding:15px}#vApp .metric:first-child>div{max-width:100%;margin:10px 0}#vApp .metric strong{font-size:42px}.cottage,.mring{display:none}#vApp .metric small{font-size:13px}#vApp .metric footer{font-size:13px}#vApp .db-cards,#kpis{gap:9px;grid-template-columns:repeat(2,minmax(0,1fr))}#kpis .card{font-size:14px;padding:13px}#kpis strong{font-size:21px}.exports button{padding:9px 12px}.toolsA label{justify-content:space-between;width:100%}#plot svg{font-size:19px}#vApp .sec-head{flex-wrap:wrap;gap:10px}#vApp .db-grid{grid-template-columns:minmax(0,1fr)}}
+@media print{body.printingA{padding:0!important;background:white!important;print-color-adjust:exact}body.printingA :is(.top,#vApp .tabs,.toolsA,#arRefresh,#sqlOld,details,#arStatus){display:none!important}body.printingA main{padding:0!important}#reportA .db-grid{grid-template-columns:2fr 1fr}#kpis{grid-template-columns:repeat(4,1fr)}#reportA .card{break-inside:avoid;padding:10px}#reportA :is(td,th){padding:5px;font-size:12px}#reportA .breakdown>div{overflow:visible!important}}
+@media screen and (max-width:680px){
+#reportA table,#reportA tbody{display:block}
+#reportA thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+#reportA tr{display:grid;grid-template-columns:1fr 1fr;gap:9px;border-top:1px solid #edeaf3;padding:14px 0}
+#reportA td{display:block;text-align:left;border:0;padding:0;font-weight:650}
+#reportA td:first-child{grid-column:1/-1;color:#5a309d;font-size:17px}
+#reportA td:not(:first-child):before{content:attr(data-label);display:block;font-size:13px;color:#605970;font-weight:400}
+}
+@media(min-width:681px) and (max-width:900px){.metric .cottage{width:165px}}
+@media(min-width:901px) and (max-width:1450px){.metric .cottage{width:27%}}
+@media print{body.printingA #vApp .tabs{display:none!important}#reportA .db-grid{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}#kpis strong{font-size:18px}#ranking>div{font-size:13px}}
+</style></head>
 <body>
 <!-- Decorative landscape for the signed-out view only. -->
 <div class="ch-sky" aria-hidden="true">
@@ -467,6 +541,7 @@ body:has(#vLogin:not([hidden])) main{position:relative;display:grid;place-items:
     <div class="note warn" id="sqlOld" style="margin-bottom:1.2rem" hidden><i class="fa fa-database"></i><div><b>One more step to turn on Users &amp; roles, assigning responses and the Activity log:</b> run the updated <code>supabase/children-home-setup.sql</code> in Supabase (SQL Editor → New query → paste → Run), then reload this page. Nothing is deleted.</div></div>
     <nav class="tabs" role="tablist">
       <button class="tab on" type="button" data-tab="dashboard" role="tab" aria-selected="true"><i class="fa fa-chart-pie"></i> Dashboard</button>
+      <button class="tab" type="button" data-tab="analytics" role="tab" aria-selected="false" data-admin-only hidden><i class="fa fa-chart-line"></i> Analytics</button>
       <button class="tab" type="button" data-tab="sheets" role="tab" aria-selected="false"><i class="fa fa-inbox"></i> Form responses <span id="unread"></span></button>
       <button class="tab" type="button" data-tab="programs" role="tab" aria-selected="false"><i class="fa fa-hands-holding-child"></i> Programs</button>
       <button class="tab" type="button" data-tab="moments" role="tab" aria-selected="false"><i class="fa fa-camera"></i> Moments</button>
@@ -475,7 +550,21 @@ body:has(#vLogin:not([hidden])) main{position:relative;display:grid;place-items:
       <button class="tab" type="button" data-tab="account" role="tab" aria-selected="false"><i class="fa fa-user-gear"></i> Account</button>
     </nav>
 
-    <!-- DASHBOARD -->
+    <section data-panel="analytics" hidden>
+<div class="sec-head"><div><small>Public website · Malaysia time</small><h2>Visitor analytics</h2></div><button class="btn btn-g" id="arRefresh"><i class="fa fa-rotate"></i> Refresh</button></div>
+<div class="toolsA"><label>Period <select id="period"><option value="1">Today</option><option value="7" selected>Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select></label>
+<label>Page <select id="pagePick"><option value="">All pages</option></select></label>
+<div class="exports"><button id="shareA"><i class="fa fa-share-nodes"></i> Share</button><button id="csvA"><i class="fa fa-download"></i> CSV</button><button id="pdfA"><i class="fa fa-print"></i> Print / PDF</button></div></div>
+<div id="arStatus" role="status"></div>
+<div id="reportA" hidden>
+<p id="arScope"></p><div id="kpis"></div>
+<div class="db-grid"><section class="card"><h3>Activity over time</h3><div class="leg"><b>●</b> Page views　<b>●</b> Clicks</div><div id="plot"></div></section><section class="card"><h3>Most viewed pages</h3><div id="ranking"></div></section></div>
+<section class="card breakdown"><h3>Page breakdown</h3><div style="overflow:auto"><table id="byPage"></table></div>
+<p class="help">Clicks include links and buttons. Time counts only when the page is visible. Average time is total visible time divided by page views. Reloading a page counts as another view.</p></section>
+<details class="card"><summary>Daily totals</summary><div style="overflow:auto"><table id="byDay"></table></div></details>
+</div>
+<dialog id="shareBox"><h3>Share analytics</h3><p>Only the selected aggregate report is included.</p><textarea readonly id="summaryA" rows="10" aria-label="Analytics summary"></textarea><div class="exports"><button id="copyA">Copy report</button><button id="nativeA">Share via device</button><button id="closeA">Close</button></div></dialog>
+</section><!-- DASHBOARD -->
     <div data-panel="dashboard">
       <div class="sec-head">
         <div><small id="today"></small><h2>Dashboard</h2></div>
@@ -1116,6 +1205,7 @@ function sameText(a, b) {
     document.querySelectorAll('[data-panel]').forEach(p => { p.hidden = p.dataset.panel !== name; });
     if (name === 'sheets') initResponses();
     if (name === 'dashboard') loadDashboard();
+    if(name==='analytics')loadAnalytics();
     if (name === 'users') loadUsers();
     if (name === 'activity') { loadTeam(); loadActivity(false); }
   }
@@ -1591,10 +1681,10 @@ function sameText(a, b) {
     const keys = Object.keys(ST), colors=['#ff9fb6','#ffc366','#7cd8ad'];
     const dot = color => '<i class="mark" style="--tone:'+color+'"></i>';
     $('unread').textContent=t.new||'';
-    $('dbCards').innerHTML='<button class="metric" data-go="'+(t.new?'new':'all')+'"><em>'+(t.new?'Review now':'View all')+' →</em><span>'+(t.new?'NEEDS YOUR ACTION':'INBOX OVERVIEW')+'</span><div><strong>'+t.new+'</strong> new response'+(t.new===1?'':'s')+' to review</div>'+
-    '<span class="track">'+keys.map((k,i)=>'<i style="background:'+colors[i]+';flex:'+t[k]+'"></i>').join('')+'</span><footer>'+
+    $('dbCards').innerHTML='<button class="metric" data-go="'+(t.new?'new':'all')+'"><em>'+(t.new?'Review now':'View all')+' →</em><span>'+(t.new?'Needs your action':'INBOX OVERVIEW')+'</span><div><strong>'+t.new+'</strong> new response'+(t.new===1?'':'s')+' to review</div>'+
+    '<svg class="cottage" aria-hidden="true" viewBox="0 0 166 92"><path stroke="#976ad1" stroke-width="6" d="M20 92V42"/><path fill="#8658c4" d="M8 48A14 14 0 1 1 36 48A11 11 0 1 1 22 64A11 11 0 1 1 8 48"/><path fill="#fff1e4" d="M61 40H146V92H61Z"/><path fill="#f7ac40" d="M50 41L104 0 158 41ZM69 52H86V70H69ZM121 52H138V70H121Z"/><path stroke="#835a8d" d="M77 52V70M69 61H86M129 52V70M121 61H138"/><rect x="93" y="59" width="21" height="34" rx="3" fill="#ed4562"/><circle cx="110" cy="76" r="1.5" fill="#fff"/></svg><span class="track">'+keys.map((k,i)=>'<i style="background:'+colors[i]+';flex:'+t[k]+'"></i>').join('')+'</span><footer>'+
     keys.map((k,i)=>'<span>'+dot(colors[i])+ST[k].label+' '+t[k]+'</span>').join('')+'<span>'+t.total+' across '+t.forms+' form'+(t.forms===1?'':'s')+'</span></footer></button>'+
-    keys.slice(1).map(k=>'<button class="metric" data-go="'+k+'"><span>'+dot(ST[k].color)+ST[k].label+'</span><strong>'+t[k]+'</strong><small>'+(k==='done'?'Finished':'Being handled')+' · '+pct(t[k])+'%</small></button>').join('');
+    keys.slice(1).map(k=>'<button class="metric" data-go="'+k+'"><span>'+dot(ST[k].color)+ST[k].label+'</span><strong>'+t[k]+'</strong><span class="mring" style="--shade:'+ST[k].color+';--pct:'+pct(t[k])+'%"><i class="fa fa-'+(k==='done'?'check':'clock')+'"></i></span><small>'+(k==='done'?'Finished':'Being handled')+' · '+pct(t[k])+'%</small></button>').join('');
     $('dbByForm').innerHTML=DB.rows.filter(r=>r.total).sort((a,b)=>b.total-a.total).map(r=>
       '<button class="formBar" data-form="'+esc(r.name)+'"><small>'+r.total+' · '+pct(r.total)+'%</small>'+esc(r.name)+'<span class="track"><i style="width:'+pct(r.total)+'%"></i></span></button>').join('')+
       (DB.rows.some(r=>!r.total)?'<small style="display:block">No responses yet</small>':'')+
@@ -1692,6 +1782,59 @@ function sameText(a, b) {
   const ROLE_NAME = { admin: 'Admin', staff: 'Staff' };
   const AV_COLORS = ['#6a42b0', '#e0567a', '#2e9e8b', '#3b82c4', '#c27a00', '#9c7dd6', '#c0563a', '#4b5b5f'];
   const isAdmin = () => ROLE === 'admin';
+const namesA={home:'Home',care:'Our Care',stories:'Stories',moments:'Moments',involved:'Get Involved',faq:'FAQ'};
+for(const [key,name] of Object.entries(namesA))$('pagePick').add(new Option(name,key));
+const numA=n=>n.toLocaleString('en-GB'),durA=n=>{n=Math.round(n/1000);return (n>=3600?Math.floor(n/3600)+'h ':'')+(n>=60?Math.floor(n/60)%60+'m ':'')+n%60+'s'};
+
+let rowsA=[],csvText='',shareText='',seqA=0;
+function reportA(){
+ const key=$('pagePick').value,days=rowsA.slice(-Number($('period').value));
+ if(!days.length)return;
+ const add=(a,b)=>a.map((v,i)=>v+b[i]),sum=arr=>arr.reduce(add,[0,0,0]);
+ const selected=Object.keys(namesA).filter(k=>!key||key===k);
+ const series=days.map(d=>[d.date,...sum(selected.map(k=>d.data[k]||[0,0,0]))]);
+ const pages=selected.map(k=>[namesA[k],...sum(days.map(d=>d.data[k]||[0,0,0]))]).sort((a,b)=>b[1]-a[1]);
+ const [v,c,m]=sum(pages.map(x=>x.slice(1))),avg=(v,m)=>v?durA(m/v):'—';
+ const scope=(namesA[key]||'All pages')+' · '+days[0].date+' to '+days.at(-1).date+' MYT';
+ $('arScope').textContent=scope;
+ $('arStatus').textContent=v||c||m?'':'No activity recorded for this selection.';
+ $('kpis').innerHTML=[['eye','Page views',numA(v)],['arrow-pointer','Clicks',numA(c)],['clock','Avg. time per view',avg(v,m)],['hourglass-half','Total visible time',durA(m)]].map(([icon,k,n])=>'<div class="card"><i class="fa fa-'+icon+'"></i>'+k+'<strong>'+n+'</strong></div>').join('');
+ const max=Math.max(1,...series.flatMap(d=>d.slice(1,3))),w=620,H=182,points=i=>series.map((r,j)=>[series.length===1?320:45+j*550/(series.length-1),H-r[i]*150/max]);
+ let chart='<svg role="img" aria-label="Views and clicks by day. Exact figures are in Daily totals." viewBox="0 0 620 220">';
+ for(let i=0;i<=3;i++){let y=H-i*50;chart+='<path d="M45 '+y+'H595" stroke="#e9e3f4"/><text x="38" y="'+(y+5)+'" text-anchor="end">'+numA(Math.round(max*i/3))+'</text>'}
+ for(let i of [1,2]){let col=i===1?'#6133a8':'#00856f',pts=points(i);chart+='<polyline fill="none" stroke="'+col+'" stroke-width="3.5" stroke-linejoin="round" points="'+pts.join(' ')+'"/>';pts.forEach(([x,y],j)=>{chart+='<circle fill="'+col+'" cx="'+x+'" cy="'+y+'" r="'+(series.length>30?2:4)+'"><title>'+series[j][0]+' · '+series[j][i]+(i===1?' views':' clicks')+'</title></circle>';if(i===1&&(j%Math.ceil(series.length/7)===0))chart+='<text text-anchor="middle" x="'+x+'" y="211">'+series[j][0].slice(5)+'</text>'})}
+ $('plot').innerHTML=chart+'</svg>';
+ $('ranking').innerHTML=pages.filter(r=>r[1]).map(([label,n])=>'<div>'+label+'<b style="float:right">'+numA(n)+'</b><span class="track"><i style="width:'+n*100/pages[0][1]+'%"></i></span></div>').join('')||'No page views yet.';
+ function table(id,first,list){$(id).innerHTML='<thead><tr>'+[first,'Views','Clicks','Total time','Avg. per view'].map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+list.map(([k,a,b,t])=>'<tr><td>'+esc(k)+'</td><td>'+numA(a)+'</td><td>'+numA(b)+'</td><td>'+durA(t)+'</td><td>'+avg(a,t)+'</td></tr>').join('')+'</tbody>'}
+ table('byPage','Page',pages);table('byDay','Date',series);
+ document.querySelectorAll('#reportA td').forEach(td=>td.dataset.label=['','Views','Clicks','Total time','Avg. per view'][td.cellIndex]);
+ csvText=['Date (MYT),Page,Views,Clicks,Visible seconds,Average seconds per view,Source',...days.flatMap(d=>selected.map(k=>{let [a,b,t]=d.data[k]||[0,0,0];return [d.date,namesA[k],a,b,t/1000,a?(t/a/1000).toFixed(2):'','Website'].join(',')}))].join('\r\n');
+ shareText=['Children Home · Visitor analytics',scope,numA(v)+' views · '+numA(c)+' clicks',durA(m)+' total · '+avg(v,m)+' per view','',...pages.map(([name,a,b,t])=>name+' · '+a+' views · '+b+' clicks · '+avg(a,t)+' per view')].join('\n');
+ $('reportA').hidden=false;document.querySelectorAll('.toolsA button').forEach(b=>b.disabled=false);
+}
+async function loadAnalytics(){
+ if(!isAdmin())return;
+ const id=++seqA;$('reportA').hidden=true;$('arStatus').textContent='Loading report…';rowsA=[];
+ document.querySelectorAll('.toolsA button').forEach(b=>b.disabled=true);
+ try{
+ let data;
+ {const {data:{session}}=await sb.auth.getSession();
+ const res=await fetch('visitor-report.php',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({report:session.access_token})});
+ if(!res.ok)throw Error();data=await res.json()}
+ if(id!==seqA||!isAdmin()||$('vApp').hidden)return;
+ if(!Array.isArray(data)||!data.length||data.some(d=>!/^\d{4}-\d\d-\d\d$/.test(d.date)||!d.data))throw Error();
+ rowsA=data;reportA()
+ }catch{if(id===seqA)$('arStatus').textContent='Report unavailable. Check your admin session and the analytics service, then refresh.'}
+}
+$('pagePick').onchange=$('period').onchange=reportA;$('arRefresh').onclick=loadAnalytics;
+$('csvA').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+csvText],{type:'text/csv;charset=utf-8'}));a.download='CH-'+($('pagePick').value||'all')+'-'+$('period').value+'days.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+$('pdfA').onclick=()=>{document.body.classList.add('printingA');window.print()};
+window.addEventListener('afterprint',()=>document.body.classList.remove('printingA'));
+$('shareA').onclick=()=>{$('summaryA').value=shareText;$('nativeA').hidden=!navigator.share;$('copyA').textContent='Copy report';$('shareBox').showModal()};
+$('copyA').onclick=async()=>{try{await navigator.clipboard.writeText(shareText);$('copyA').textContent='Copied'}catch{$('summaryA').select();$('copyA').textContent='Selected · copy manually'}};
+$('nativeA').onclick=async()=>{try{await navigator.share({title:'Children Home analytics',text:shareText})}catch{}};
+$('closeA').onclick=()=>$('shareBox').close();
+
   const member = id => TEAM.find(m => m.user_id === id);
   const teamName = id => { const m = member(id); return m ? ((m.display_name && m.display_name.trim()) || m.email) : 'someone no longer on the team'; };
   const initials = n => String(n || '?').replace(/@.*/, '').split(/[\s._-]+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('') || '?';
