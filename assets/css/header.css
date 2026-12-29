@@ -1,0 +1,34 @@
+/* Keep desktop navigation visible at laptop widths and with display scaling. */
+@media (min-width: 1025px) {
+  #hdr .hdr { padding-inline: clamp(12px, 1.1vw, 24px); gap: 1vw; max-width: none }
+  #hdr .hdr-r { gap: clamp(6px, .55vw, 12px) }
+  #hdr .brand img { max-height: clamp(48px, 3.8vw, 80px) }
+  #hdr .brand-tag, #hdr.scrolled .brand-tag, #hdr.bt-compact .brand-tag {
+    font-size: clamp(22px, 1.55vw, 32px);
+    max-width: 5.4em;
+    white-space: normal;
+  }
+  #hdr .nav a:not(.nav-sub a) { --nav-pad: .5vw; padding-inline: var(--nav-pad); font-size: clamp(16px, 1.1vw, 19px) }
+  #hdr .hdr-r .btn { padding-inline: .85vw; font-size: clamp(16px, 1vw, 18px); white-space: nowrap }
+  #hdr .lang-btn { padding-inline: 6px }
+  #hdr:not(.nav-burger) .mob-menu.open { display: none }
+}
+
+/* Give links a full row before the mobile menu takes over. */
+@media (min-width: 1025px) and (width < 1400px) {
+  :root { --header-h: 120px }
+  #hdr.scrolled { --hdr-now: 116px }
+  #hdr .hdr { display: grid; grid-template-columns: 1fr auto; grid-template-rows: 1fr 50px; gap: 0 }
+  #hdr .hdr-r { grid-area: 1 / 2 }
+  #hdr .hdr-r .btn-ghost, #hdr .hdr-r .lang-dd { display: inline-flex }
+  #hdr .nav {
+    grid-area: 2 / 1 / 3 / -1;
+    display: flex;
+    margin: 0;
+    justify-content: center;
+    gap: 2vw;
+    border-top: 1px solid var(--line);
+  }
+  #hdr .nav a:not(.nav-sub a) { font-size: 17px; --nav-pad: 12px }
+  #hdr .burger { display: none }
+}
