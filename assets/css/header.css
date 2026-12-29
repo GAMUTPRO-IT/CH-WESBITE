@@ -1,17 +1,17 @@
 /* Match the Elder Home masthead while keeping the Children Home palette. */
 @media (min-width: 1025px) {
-  :root { --header-h: 84px }
-  #hdr { border-bottom: 2px solid var(--sun) }
+  :root { --header-h: 82px }
+  #hdr { background: linear-gradient(105deg, #fff 0%, #fff8ed 22%, #fff 49%); border-bottom: 2px solid var(--sun) }
   #hdr .hdr { max-width: none; padding-inline: 0 1vw; gap: .65vw }
   #hdr .brand { gap: clamp(8px, .85vw, 14px) }
-  #hdr .brand img { width: clamp(110px, 11vw, 185px); height: auto; max-height: 60px }
+  #hdr .brand img { width: clamp(110px, 11vw, 185px); height: auto; max-height: 60px; mix-blend-mode: multiply }
   #hdr .brand-tag, #hdr.scrolled .brand-tag, #hdr.bt-compact .brand-tag {
     max-width: none;
     white-space: nowrap;
     padding: 0 0 0 clamp(8px, .85vw, 14px);
-    font-size: clamp(20px, 1.95vw, 30px);
-    font-weight: 750;
-    line-height: 1.7;
+    font-size: clamp(20px, 1.95vw, 28px);
+    font-weight: 800;
+    line-height: 1.8;
     letter-spacing: -.04em;
   }
   #hdr .nav { margin-left: auto; gap: 0 }
@@ -36,8 +36,8 @@
 
 /* Leave room for the longer Children Home menu labels. */
 @media (min-width: 1240px) and (width < 1580px) {
-  #hdr .brand img { width: clamp(110px, calc(30vw - 290px), 11vw) }
-  #hdr .brand-tag, #hdr.scrolled .brand-tag, #hdr.bt-compact .brand-tag { font-size: clamp(21px, calc(4vw - 32px), 29px) }
+  #hdr .brand img { width: clamp(110px, calc(30vw - 286px), 11vw) }
+  #hdr .brand-tag, #hdr.scrolled .brand-tag, #hdr.bt-compact .brand-tag { font-size: clamp(21px, calc(4vw - 32px), 28px) }
   #hdr .nav :is(.nav-dd > a, .nav > a) { --nav-pad: 4px }
   #hdr .nav-caret { width: 14px }
   #hdr .follow-open { padding-inline: 8px; gap: 5px }
