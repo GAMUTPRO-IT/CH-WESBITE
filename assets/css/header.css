@@ -1,21 +1,61 @@
-/* Keep desktop navigation visible at laptop widths and with display scaling. */
+/* Match the Elder Home masthead while keeping the Children Home palette. */
 @media (min-width: 1025px) {
-  #hdr .hdr { padding-inline: clamp(12px, 1.1vw, 24px); gap: 1vw; max-width: none }
-  #hdr .hdr-r { gap: clamp(6px, .55vw, 12px) }
-  #hdr .brand img { max-height: clamp(48px, 3.8vw, 80px) }
+  :root { --header-h: 84px }
+  #hdr { border-bottom: 2px solid var(--sun) }
+  #hdr .hdr { max-width: none; padding-inline: 0 1vw; gap: .65vw }
+  #hdr .brand { gap: clamp(8px, .85vw, 14px) }
+  #hdr .brand img { width: clamp(110px, 11vw, 185px); height: auto; max-height: 60px }
   #hdr .brand-tag, #hdr.scrolled .brand-tag, #hdr.bt-compact .brand-tag {
-    font-size: clamp(22px, 1.55vw, 32px);
-    max-width: 5.4em;
-    white-space: normal;
+    max-width: none;
+    white-space: nowrap;
+    padding: 0 0 0 clamp(8px, .85vw, 14px);
+    font-size: clamp(20px, 1.95vw, 30px);
+    font-weight: 750;
+    line-height: 1.7;
+    letter-spacing: -.04em;
   }
-  #hdr .nav a:not(.nav-sub a) { --nav-pad: .5vw; padding-inline: var(--nav-pad); font-size: clamp(16px, 1.1vw, 19px) }
-  #hdr .hdr-r .btn { padding-inline: .85vw; font-size: clamp(16px, 1vw, 18px); white-space: nowrap }
-  #hdr .lang-btn { padding-inline: 6px }
+  #hdr .nav { margin-left: auto; gap: 0 }
+  #hdr .nav :is(.nav-dd > a, .nav > a) {
+    --nav-pad: .42vw;
+    padding-inline: var(--nav-pad);
+    font-size: clamp(16px, 1.05vw, 18px);
+    font-weight: 600;
+  }
+  #hdr .nav-caret { width: 17px; margin: 0; font-size: 11px }
+  #hdr .follow-open { margin-left: .55vw; border-radius: 30px; padding: 11px; font-size: 16px }
+  #hdr .hdr-r { gap: .55vw }
+  #hdr .hdr-r .btn, #hdr.scrolled .hdr-r .btn {
+    padding: 0 1vw;
+    min-height: 48px;
+    font-size: 16px;
+    white-space: nowrap;
+  }
+  #hdr .lang-btn { padding-inline: 5px; font-size: 16px }
   #hdr:not(.nav-burger) .mob-menu.open { display: none }
 }
 
+/* Leave room for the longer Children Home menu labels. */
+@media (min-width: 1240px) and (width < 1580px) {
+  #hdr .brand img { width: clamp(110px, calc(30vw - 290px), 11vw) }
+  #hdr .brand-tag, #hdr.scrolled .brand-tag, #hdr.bt-compact .brand-tag { font-size: clamp(21px, calc(4vw - 32px), 29px) }
+  #hdr .nav :is(.nav-dd > a, .nav > a) { --nav-pad: 4px }
+  #hdr .nav-caret { width: 14px }
+  #hdr .follow-open { padding-inline: 8px; gap: 5px }
+  #hdr .hdr-r .btn, #hdr.scrolled .hdr-r .btn { padding-inline: .65vw; gap: 5px }
+  #hdr .lang-btn { padding-inline: 2px }
+}
+
+@media (min-width: 1240px) and (width < 1366px) {
+  #hdr .nav :is(.nav-dd > a, .nav > a), #hdr .follow-open,
+  #hdr .hdr-r .btn, #hdr.scrolled .hdr-r .btn, #hdr .lang-btn { font-size: 15px }
+  #hdr .nav :is(.nav-dd > a, .nav > a) { --nav-pad: 3px }
+  #hdr .hdr-r, #hdr .lang-btn, #hdr .hdr { gap: 4px }
+  #hdr .hdr-r .btn, #hdr.scrolled .hdr-r .btn { padding-inline: 6px }
+}
+
+
 /* Give links a full row before the mobile menu takes over. */
-@media (min-width: 1025px) and (width < 1400px) {
+@media (min-width: 1025px) and (width < 1240px) {
   :root { --header-h: 120px }
   #hdr.scrolled { --hdr-now: 116px }
   #hdr .hdr { display: grid; grid-template-columns: 1fr auto; grid-template-rows: 1fr 50px; gap: 0 }
